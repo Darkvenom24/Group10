@@ -64,6 +64,20 @@ function has_explicit_mysql_env() {
     return !empty(getenv('DB_HOST')) || !empty(getenv('MYSQLHOST')) || !empty(getenv('MYSQL_HOST'));
 }
 
+function is_local_mysql_reachable() {
+    // Fast 150ms probe so offline runs without MySQL fall back to SQLite immediately
+    if (filter_var(getenv('FORCE_SQLITE_OFFLINE') ?: 'false', FILTER_VALIDATE_BOOLEAN)) {
+        return false;
+    }
+    $host = (DB_HOST === 'localhost') ? '127.0.0.1' : DB_HOST;
+    $fp = @fsockopen($host, (int)DB_PORT, $errno, $errstr, 0.15);
+    if (is_resource($fp)) {
+        fclose($fp);
+        return true;
+    }
+    return false;
+}
+
 // 3. Procedural MySQLi Connection
 function get_mysqli_connection($dieOnError = true) {
     $conn = @mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME, DB_PORT);

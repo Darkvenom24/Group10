@@ -37,8 +37,8 @@ class UnifiedDbStore {
     }
 
     private function connect() {
-        // 1. Try MySQL if explicitly configured OR if running locally (non-Vercel)
-        $tryMysql = has_explicit_mysql_env() || !is_vercel_env();
+        // 1. Try MySQL if explicitly configured OR if local MySQL is actually listening
+        $tryMysql = has_explicit_mysql_env() || (!is_vercel_env() && is_local_mysql_reachable());
         if ($tryMysql && class_exists('PDO')) {
             try {
                 $this->pdo = get_pdo_connection(false);
