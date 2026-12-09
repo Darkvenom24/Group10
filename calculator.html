@@ -238,25 +238,102 @@
     <!-- Calculator Logic Script -->
     <script>
         const display = document.getElementById("display");
+        let justEvaluated = false;
 
         function appendValue(val) {
+            const isOp = (val === "+" || val === "-" || val === "*" || val === "/");
+            if (justEvaluated) {
+                justEvaluated = false;
+                if (!isOp && val !== ")") {
+                    display.value = (val === ".") ? "0." : val;
+                    return;
+                }
+            }
             if (display.value === "Error") {
                 display.value = "";
             }
-            display.value += val;
+            let expr = display.value;
+            if (!expr) {
+                if (val === ".") {
+                    display.value = "0.";
+                } else if (val === "+" || val === "*" || val === "/") {
+                    display.value = "0" + val;
+                } else if (val !== ")") {
+                    display.value = val;
+                }
+                return;
+            }
+            const last = expr.slice(-1);
+            if (val === ".") {
+                if (last === ")") {
+                    display.value = expr + "*0.";
+                    return;
+                }
+                const tok = (expr.match(/[^+\-*/()]*$/) || [""])[0];
+                if (tok.indexOf(".") !== -1) return;
+                display.value = expr + (!tok ? "0." : ".");
+                return;
+            }
+            if (val === "+" || val === "*" || val === "/") {
+                if (last === "(" || expr === "-") return;
+                if ("+-*/".indexOf(last) !== -1) {
+                    const stripped = expr.replace(/[+\-*/]+$/, "");
+                    if (!stripped || stripped.slice(-1) === "(") return;
+                    display.value = stripped + val;
+                } else {
+                    display.value = expr + val;
+                }
+                return;
+            }
+            if (val === "-") {
+                if (last === "-") return;
+                display.value = (last === "+") ? (expr.slice(0, -1) + "-") : (expr + "-");
+                return;
+            }
+            if (val === ")") {
+                const openCnt = (expr.match(/\(/g) || []).length;
+                const closeCnt = (expr.match(/\)/g) || []).length;
+                if (openCnt <= closeCnt || /[+\-*/(]$/.test(expr)) return;
+            }
+            if (val >= "0" && val <= "9") {
+                const tok = (expr.match(/[^+\-*/()]*$/) || [""])[0];
+                if (tok === "0") {
+                    if (val === "0") return;
+                    display.value = expr.slice(0, -1) + val;
+                    return;
+                }
+            }
+            display.value = expr + val;
         }
 
         function clearDisplay() {
+            justEvaluated = false;
             display.value = "";
         }
 
         function calculate() {
             if (!display.value) return;
             try {
-                let result = eval(display.value);
-                display.value = result;
+                let sanitized = String(display.value)
+                    .replace(/[^0-9+\-*/().]/g, "")
+                    .replace(/(\d)\(/g, "$1*(")
+                    .replace(/\)\(/g, ")*(")
+                    .replace(/\)(\d)/g, ")*$1")
+                    .replace(/(^|[+\-*/(])0+(?=[0-9])/g, "$1");
+                if (!sanitized) return;
+                let result = Function('"use strict";return (' + sanitized + ')')();
+                if (typeof result !== "number" || !isFinite(result)) {
+                    display.value = "Error";
+                    justEvaluated = false;
+                    return;
+                }
+                let rounded = Number(result.toFixed(8));
+                if (rounded === 0) rounded = 0;
+                display.value = String(rounded);
+                justEvaluated = true;
             } catch (e) {
                 display.value = "Error";
+                justEvaluated = false;
             }
         }
 

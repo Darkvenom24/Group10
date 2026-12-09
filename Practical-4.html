@@ -181,28 +181,96 @@
 
         // Display ko select karna
         const display = document.getElementById("display");
+        let justEvaluated = false;
 
 
         // Calculator ke internal buttons se value add karna
         function appendValue(value) {
+            const isOp = (value === "+" || value === "-" || value === "*" || value === "/");
+            if (justEvaluated) {
+                justEvaluated = false;
+                if (!isOp && value !== ")") {
+                    display.value = (value === ".") ? "0." : value;
+                    return;
+                }
+            }
 
             // Agar display par Error hai to pehle clear karo
             if (display.value === "Error") {
                 display.value = "";
             }
 
-            display.value += value;
+            const expr = display.value;
+            if (!expr) {
+                if (value === ".") {
+                    display.value = "0.";
+                } else if (value === "+" || value === "*" || value === "/") {
+                    display.value = "0" + value;
+                } else if (value !== ")") {
+                    display.value = value;
+                }
+                return;
+            }
+
+            const last = expr.slice(-1);
+            if (value === ".") {
+                if (last === ")") {
+                    display.value = expr + "*0.";
+                    return;
+                }
+                const tok = (expr.match(/[^+\-*/()]*$/) || [""])[0];
+                if (tok.indexOf(".") !== -1) return;
+                display.value = expr + (!tok ? "0." : ".");
+                return;
+            }
+            if (value === "+" || value === "*" || value === "/") {
+                if (last === "(" || expr === "-") return;
+                if ("+-*/".indexOf(last) !== -1) {
+                    const stripped = expr.replace(/[+\-*/]+$/, "");
+                    if (!stripped || stripped.slice(-1) === "(") return;
+                    display.value = stripped + value;
+                } else {
+                    display.value = expr + value;
+                }
+                return;
+            }
+            if (value === "-") {
+                if (last === "-") return;
+                display.value = (last === "+") ? (expr.slice(0, -1) + "-") : (expr + "-");
+                return;
+            }
+            if (value === ")") {
+                const openCnt = (expr.match(/\(/g) || []).length;
+                const closeCnt = (expr.match(/\)/g) || []).length;
+                if (openCnt <= closeCnt || /[+\-*/(]$/.test(expr)) return;
+            }
+            if (value >= "0" && value <= "9") {
+                const tok = (expr.match(/[^+\-*/()]*$/) || [""])[0];
+                if (tok === "0") {
+                    if (value === "0") return;
+                    display.value = expr.slice(0, -1) + value;
+                    return;
+                }
+            }
+
+            display.value = expr + value;
         }
 
 
         // Calculator clear karna
         function clearDisplay() {
+            justEvaluated = false;
             display.value = "";
         }
 
 
         // Last character delete karna
         function deleteLast() {
+            justEvaluated = false;
+            if (display.value === "Error") {
+                display.value = "";
+                return;
+            }
             display.value = display.value.slice(0, -1);
         }
 
@@ -215,14 +283,30 @@
             }
 
             try {
+                const sanitized = String(display.value)
+                    .replace(/[^0-9+\-*/().]/g, "")
+                    .replace(/(\d)\(/g, "$1*(")
+                    .replace(/\)\(/g, ")*(")
+                    .replace(/\)(\d)/g, ")*$1")
+                    .replace(/(^|[+\-*/(])0+(?=[0-9])/g, "$1");
+                if (!sanitized) return;
 
-                let result = eval(display.value);
+                let result = Function('"use strict";return (' + sanitized + ')')();
+                if (typeof result !== "number" || !isFinite(result)) {
+                    display.value = "Error";
+                    justEvaluated = false;
+                    return;
+                }
 
-                display.value = result;
+                let rounded = Number(result.toFixed(8));
+                if (rounded === 0) rounded = 0;
+                display.value = String(rounded);
+                justEvaluated = true;
 
             } catch {
 
                 display.value = "Error";
+                justEvaluated = false;
 
             }
         }

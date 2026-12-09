@@ -8,7 +8,7 @@
     <meta http-equiv="Expires" content="0">
     <title>Group 10 — Web Technology Practicals & Web Portal | GMCA</title>
     <link rel="stylesheet" href="style.css?v=3.8">
-    <script src="i18n.js?v=5.0"></script>
+    <script src="i18n.js?v=5.1"></script>
 </head>
 <body bgcolor="#f8f9fa" style="margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
@@ -434,7 +434,7 @@
     <script src="angular.min.js"></script>
     <script src="angular-route.min.js"></script>
     <script src="php_engine.js?v=3.6"></script>
-    <script src="app.js?v=3.6"></script>
+    <script src="app.js?v=3.7"></script>
 
     <!-- Embedded Inline Templates for Zero-CORS and Instant Vercel/Local Execution -->
 
@@ -3543,9 +3543,9 @@
         <div style="display: flex; justify-content: center; margin-top: 24px;">
             <div class="calculator-card" tabindex="0" style="outline: none;">
                 <!-- Display -->
-                <div style="background: #0F172A; color: #38BDF8; font-family: 'Consolas', monospace; font-size: 28px; font-weight: bold; text-align: right; padding: 14px 18px; border-radius: 8px; margin-bottom: 16px; min-height: 40px; word-break: break-all; border: 1px solid #334155;">
+                <div data-no-i18n="true" style="background: #0F172A; color: #38BDF8; font-family: 'Consolas', monospace; font-size: 28px; font-weight: bold; text-align: right; padding: 14px 18px; border-radius: 8px; margin-bottom: 16px; min-height: 40px; word-break: break-all; border: 1px solid #334155;">
                     <div ng-if="lastExpression" style="font-size: 12px; color: #94A3B8; margin-bottom: 4px; font-weight: normal;">{{lastExpression}}</div>
-                    <div>{{display}}</div>
+                    <div id="spaCalcDisplay">{{display}}</div>
                 </div>
 
                 <!-- Keypad Grid -->
@@ -3587,7 +3587,7 @@
                 <!-- History -->
                 <div ng-if="history.length > 0" style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #334155; font-size: 11.5px; color: #94A3B8;">
                     <div style="font-weight: bold; margin-bottom: 4px;">Recent Calculations:</div>
-                    <div ng-repeat="h in history track by $index">{{h}}</div>
+                    <div data-no-i18n="true" ng-repeat="h in history track by $index">{{h}}</div>
                 </div>
             </div>
         </div>

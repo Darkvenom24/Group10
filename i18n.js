@@ -444,7 +444,9 @@
     };
 
     var origTextMap = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+    var lastAppliedTextMap = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
     var origPlaceholderMap = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+    var lastAppliedPlaceholderMap = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
     var origTitleText = document.title;
     var isApplying = false;
 
@@ -618,10 +620,18 @@
 
             if (!origTextMap.has(node)) {
                 origTextMap.set(node, raw);
+                if (lastAppliedTextMap) lastAppliedTextMap.set(node, raw);
+            } else if (lastAppliedTextMap) {
+                var prevApplied = lastAppliedTextMap.get(node);
+                if (prevApplied !== undefined && raw !== prevApplied) {
+                    origTextMap.set(node, raw);
+                    lastAppliedTextMap.set(node, raw);
+                }
             }
             var base = origTextMap.get(node);
             if (lang === 'en') {
                 if (node.nodeValue !== base) node.nodeValue = base;
+                if (lastAppliedTextMap) lastAppliedTextMap.set(node, base);
                 continue;
             }
             var normalized = base.replace(/\s+/g, ' ').trim();
@@ -631,8 +641,10 @@
                 var trailing = base.match(/\s*$/)[0];
                 var nextVal = leading + translated + trailing;
                 if (node.nodeValue !== nextVal) node.nodeValue = nextVal;
-            } else if (node.nodeValue !== base) {
-                node.nodeValue = base;
+                if (lastAppliedTextMap) lastAppliedTextMap.set(node, nextVal);
+            } else {
+                if (node.nodeValue !== base) node.nodeValue = base;
+                if (lastAppliedTextMap) lastAppliedTextMap.set(node, base);
             }
         }
 
@@ -642,17 +654,27 @@
                 if (!ph || ph.indexOf('{{') !== -1) return;
                 if (!origPlaceholderMap.has(inp)) {
                     origPlaceholderMap.set(inp, ph);
+                    if (lastAppliedPlaceholderMap) lastAppliedPlaceholderMap.set(inp, ph);
+                } else if (lastAppliedPlaceholderMap) {
+                    var prevPh = lastAppliedPlaceholderMap.get(inp);
+                    if (prevPh !== undefined && ph !== prevPh) {
+                        origPlaceholderMap.set(inp, ph);
+                        lastAppliedPlaceholderMap.set(inp, ph);
+                    }
                 }
                 var basePh = origPlaceholderMap.get(inp);
                 if (lang === 'en') {
                     if (ph !== basePh) inp.setAttribute('placeholder', basePh);
+                    if (lastAppliedPlaceholderMap) lastAppliedPlaceholderMap.set(inp, basePh);
                     return;
                 }
                 var tPh = lookupTranslation(basePh.replace(/\s+/g, ' ').trim(), lang);
-                if (tPh && ph !== tPh) {
-                    inp.setAttribute('placeholder', tPh);
-                } else if (!tPh && ph !== basePh) {
-                    inp.setAttribute('placeholder', basePh);
+                if (tPh) {
+                    if (ph !== tPh) inp.setAttribute('placeholder', tPh);
+                    if (lastAppliedPlaceholderMap) lastAppliedPlaceholderMap.set(inp, tPh);
+                } else {
+                    if (ph !== basePh) inp.setAttribute('placeholder', basePh);
+                    if (lastAppliedPlaceholderMap) lastAppliedPlaceholderMap.set(inp, basePh);
                 }
             });
         }

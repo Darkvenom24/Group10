@@ -20,8 +20,8 @@
         
         <!-- Screen Display -->
         <div style="background: #1E293B; border: 1px solid #334155; border-radius: 10px; padding: 16px 20px; margin-bottom: 20px; text-align: right;">
-            <div id="calcHistory" style="font-size: 13px; color: #94A3B8; min-height: 20px; font-family: 'Fira Code', monospace; overflow-x: auto; white-space: nowrap;"></div>
-            <div id="calcDisplay" style="font-size: 32px; font-weight: 800; color: #38BDF8; font-family: 'Fira Code', monospace; overflow-x: auto; white-space: nowrap;">0</div>
+            <div id="calcHistory" data-no-i18n="true" style="font-size: 13px; color: #94A3B8; min-height: 20px; font-family: 'Fira Code', monospace; overflow-x: auto; white-space: nowrap;"></div>
+            <div id="calcDisplay" data-no-i18n="true" style="font-size: 32px; font-weight: 800; color: #38BDF8; font-family: 'Fira Code', monospace; overflow-x: auto; white-space: nowrap;">0</div>
         </div>
 
         <!-- 4-Column Calculator Keypad -->
@@ -92,28 +92,115 @@
 <script>
     let currentInput = "0";
     let history = "";
+    let justEvaluated = false;
 
     function updateScreen() {
         document.getElementById('calcDisplay').innerText = currentInput;
         document.getElementById('calcHistory').innerText = history;
     }
 
+    function sanitizeCalcExpr(rawExpr) {
+        let sanitized = String(rawExpr || '').replace(/[^0-9+\-*/().]/g, '');
+        if (!sanitized) return '';
+        return sanitized
+            .replace(/(\d)\(/g, '$1*(')
+            .replace(/\)\(/g, ')*(')
+            .replace(/\)(\d)/g, ')*$1')
+            .replace(/(^|[+\-*/(])0+(?=[0-9])/g, '$1');
+    }
+
     function calcAppend(val) {
-        if (currentInput === "0" && val !== ".") {
-            currentInput = val;
-        } else {
-            currentInput += val;
+        const isOp = (val === '+' || val === '-' || val === '*' || val === '/');
+        if (justEvaluated) {
+            justEvaluated = false;
+            if (!isOp && val !== ')') {
+                history = "";
+                currentInput = (val === '.') ? '0.' : val;
+                updateScreen();
+                return;
+            }
         }
+        if (currentInput === "Error" || currentInput === "Syntax Error" || currentInput === "Error: Div by 0") {
+            currentInput = "0";
+        }
+        if (currentInput === "0") {
+            if (val === ".") {
+                currentInput = "0.";
+            } else if (val === "+" || val === "*" || val === "/") {
+                currentInput = "0" + val;
+            } else if (val === ")" || val === "0") {
+                currentInput = "0";
+            } else {
+                currentInput = val;
+            }
+            updateScreen();
+            return;
+        }
+        const last = currentInput.slice(-1);
+        if (val === '.') {
+            if (last === ')') {
+                currentInput += '*0.';
+            } else {
+                const tok = (currentInput.match(/[^+\-*/()]*$/) || [''])[0];
+                if (tok.indexOf('.') !== -1) return;
+                currentInput += (!tok ? '0.' : '.');
+            }
+            updateScreen();
+            return;
+        }
+        if (val === '+' || val === '*' || val === '/') {
+            if (last === '(' || currentInput === '-') return;
+            if ('+-*/'.indexOf(last) !== -1) {
+                const stripped = currentInput.replace(/[+\-*/]+$/, '');
+                if (!stripped || stripped.slice(-1) === '(') return;
+                currentInput = stripped + val;
+            } else {
+                currentInput += val;
+            }
+            updateScreen();
+            return;
+        }
+        if (val === '-') {
+            if (last === '-') return;
+            currentInput = (last === '+') ? (currentInput.slice(0, -1) + '-') : (currentInput + '-');
+            updateScreen();
+            return;
+        }
+        if (val === ')') {
+            const openCnt = (currentInput.match(/\(/g) || []).length;
+            const closeCnt = (currentInput.match(/\)/g) || []).length;
+            if (openCnt <= closeCnt || /[+\-*/(]$/.test(currentInput)) return;
+            currentInput += ')';
+            updateScreen();
+            return;
+        }
+        if (val >= '0' && val <= '9') {
+            const numTok = (currentInput.match(/[^+\-*/()]*$/) || [''])[0];
+            if (numTok === '0') {
+                if (val === '0') return;
+                currentInput = currentInput.slice(0, -1) + val;
+                updateScreen();
+                return;
+            }
+        }
+        currentInput += val;
         updateScreen();
     }
 
     function calcClear() {
+        justEvaluated = false;
         currentInput = "0";
         history = "";
         updateScreen();
     }
 
     function calcBackspace() {
+        justEvaluated = false;
+        if (currentInput === "Error" || currentInput === "Syntax Error" || currentInput === "Error: Div by 0") {
+            currentInput = "0";
+            updateScreen();
+            return;
+        }
         if (currentInput.length > 1) {
             currentInput = currentInput.slice(0, -1);
         } else {
@@ -124,24 +211,40 @@
 
     function calcEvaluate() {
         try {
-            history = currentInput + " =";
-            // Safe evaluation of arithmetic expressions
-            let sanitized = currentInput.replace(/[^0-9+\-*/().]/g, '');
-            let result = Function('"use strict";return (' + sanitized + ')')();
-            if (!isFinite(result)) {
+            const original = currentInput;
+            const sanitized = sanitizeCalcExpr(original);
+            if (!sanitized) return;
+            const result = Function('"use strict";return (' + sanitized + ')')();
+            history = original + " =";
+            if (typeof result !== 'number' || !isFinite(result)) {
                 currentInput = "Error: Div by 0";
+                justEvaluated = false;
             } else {
-                currentInput = String(Number(result.toFixed(6)));
+                let rounded = Number(result.toFixed(8));
+                if (rounded === 0) rounded = 0;
+                currentInput = String(rounded);
+                justEvaluated = true;
             }
         } catch (e) {
             currentInput = "Syntax Error";
+            justEvaluated = false;
         }
         updateScreen();
     }
 
+    const CALC_NUMPAD_MAP = {
+        Numpad0: '0', Numpad1: '1', Numpad2: '2', Numpad3: '3', Numpad4: '4',
+        Numpad5: '5', Numpad6: '6', Numpad7: '7', Numpad8: '8', Numpad9: '9',
+        NumpadAdd: '+', NumpadSubtract: '-', NumpadMultiply: '*',
+        NumpadDivide: '/', NumpadDecimal: '.', NumpadEnter: 'Enter'
+    };
+
     // Keyboard event listener
     document.addEventListener('keydown', function(e) {
-        const key = e.key;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const key = CALC_NUMPAD_MAP[e.code] || e.key;
         if ((key >= '0' && key <= '9') || ['+', '-', '*', '/', '.', '(', ')'].includes(key)) {
             e.preventDefault();
             calcAppend(key);
@@ -151,7 +254,7 @@
         } else if (key === 'Backspace') {
             e.preventDefault();
             calcBackspace();
-        } else if (key === 'Escape' || key === 'c' || key === 'C') {
+        } else if (key === 'Escape' || key === 'Delete' || String(key).toLowerCase() === 'c') {
             e.preventDefault();
             calcClear();
         }

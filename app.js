@@ -2044,6 +2044,7 @@ app.controller('Practical4Controller', ['$scope', '$document', '$timeout', funct
     $scope.lastExpression = '';
     $scope.activeKey = '';
     $scope.history = [];
+    var justEvaluated = false;
 
     function flashKey(keyName) {
         $scope.activeKey = keyName;
@@ -2060,21 +2061,114 @@ app.controller('Practical4Controller', ['$scope', '$document', '$timeout', funct
         }
     }
 
+    function sanitizeExpr(rawExpr) {
+        var sanitized = String(rawExpr || '').replace(/[^0-9+\-*/().]/g, '');
+        if (!sanitized) return '';
+        sanitized = sanitized
+            .replace(/(\d)\(/g, '$1*(')
+            .replace(/\)\(/g, ')*(')
+            .replace(/\)(\d)/g, ')*$1')
+            .replace(/(^|[+\-*/(])0+(?=[0-9])/g, '$1');
+        return sanitized;
+    }
+
     $scope.pressKey = function (val) {
         blurFocusedButton();
         flashKey(val);
-        if ($scope.display === '0' && val !== '.') {
-            $scope.display = val;
-        } else if ($scope.display === 'Error') {
-            $scope.display = val;
-        } else {
-            $scope.display += val;
+
+        var isOperator = (val === '+' || val === '-' || val === '*' || val === '/');
+        if (justEvaluated) {
+            justEvaluated = false;
+            if (isOperator || val === ')') {
+                // Continue operating on previous evaluated result
+            } else {
+                $scope.lastExpression = '';
+                $scope.display = (val === '.') ? '0.' : val;
+                return;
+            }
         }
+
+        var expr = String($scope.display || '0');
+        if (expr === 'Error') {
+            expr = '0';
+        }
+
+        if (expr === '0') {
+            if (val === '.') {
+                $scope.display = '0.';
+            } else if (val === '+' || val === '*' || val === '/') {
+                $scope.display = '0' + val;
+            } else if (val === ')') {
+                $scope.display = '0';
+            } else if (val === '0') {
+                $scope.display = '0';
+            } else {
+                $scope.display = val;
+            }
+            return;
+        }
+
+        var last = expr.slice(-1);
+
+        if (val === '.') {
+            if (last === ')') {
+                $scope.display = expr + '*0.';
+                return;
+            }
+            var curTokMatch = expr.match(/[^+\-*/()]*$/);
+            var curTok = curTokMatch ? curTokMatch[0] : '';
+            if (curTok.indexOf('.') !== -1) return;
+            $scope.display = (!curTok ? expr + '0.' : expr + '.');
+            return;
+        }
+
+        if (val === '+' || val === '*' || val === '/') {
+            if (last === '(' || expr === '-') return;
+            if (last === '+' || last === '-' || last === '*' || last === '/') {
+                var stripped = expr.replace(/[+\-*/]+$/, '');
+                if (!stripped || stripped.slice(-1) === '(') return;
+                $scope.display = stripped + val;
+            } else {
+                $scope.display = expr + val;
+            }
+            return;
+        }
+
+        if (val === '-') {
+            if (last === '-') return;
+            if (last === '+') {
+                $scope.display = expr.slice(0, -1) + '-';
+            } else {
+                $scope.display = expr + '-';
+            }
+            return;
+        }
+
+        if (val === ')') {
+            var openCnt = (expr.match(/\(/g) || []).length;
+            var closeCnt = (expr.match(/\)/g) || []).length;
+            if (openCnt <= closeCnt || /[+\-*/(]$/.test(expr)) return;
+            $scope.display = expr + ')';
+            return;
+        }
+
+        if (val >= '0' && val <= '9') {
+            var numMatch = expr.match(/[^+\-*/()]*$/);
+            var numTok = numMatch ? numMatch[0] : '';
+            if (numTok === '0') {
+                if (val === '0') return;
+                $scope.display = expr.slice(0, -1) + val;
+                return;
+            }
+        }
+
+        $scope.display = expr + val;
     };
 
     $scope.clear = function () {
         blurFocusedButton();
         flashKey('C');
+        justEvaluated = false;
         $scope.display = '0';
         $scope.lastExpression = '';
     };
@@ -2082,6 +2176,7 @@ app.controller('Practical4Controller', ['$scope', '$document', '$timeout', funct
     $scope.backspace = function () {
         blurFocusedButton();
         flashKey('Backspace');
+        justEvaluated = false;
         if ($scope.display === 'Error') {
             $scope.display = '0';
             return;
@@ -2097,20 +2192,25 @@ app.controller('Practical4Controller', ['$scope', '$document', '$timeout', funct
         blurFocusedButton();
         flashKey('=');
         try {
-            var sanitized = String($scope.display).replace(/[^0-9+\-*/().]/g, '');
+            var original = String($scope.display || '');
+            var sanitized = sanitizeExpr(original);
             if (!sanitized) return;
             var res = Function('"use strict";return (' + sanitized + ')')();
             if (typeof res !== 'number' || !isFinite(res)) {
                 $scope.display = 'Error';
+                justEvaluated = false;
                 return;
             }
             var rounded = Number(res.toFixed(8));
-            $scope.lastExpression = $scope.display + ' =';
-            $scope.history.unshift($scope.display + ' = ' + rounded);
+            if (rounded === 0) rounded = 0;
+            $scope.lastExpression = original + ' =';
+            $scope.history.unshift(original + ' = ' + rounded);
             if ($scope.history.length > 5) $scope.history.pop();
             $scope.display = String(rounded);
+            justEvaluated = true;
         } catch (e) {
             $scope.display = 'Error';
+            justEvaluated = false;
         }
     };
 
