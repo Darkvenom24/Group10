@@ -970,7 +970,7 @@
         document.addEventListener('DOMContentLoaded', syncColorblindBtnUI);
     </script>
     <script>window.__LARAVEL_LOCALE__ = @json(app()->getLocale());</script>
-    <script src="{{ asset('js/portal-i18n.js') }}?v=1.0"></script>
+    <script src="{{ asset('js/portal-i18n.js') }}?v=2.0"></script>
     @yield('scripts')
 </body>
 </html>
