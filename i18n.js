@@ -476,6 +476,7 @@
         'Embedded Practical 1 Preview': ['एम्बेडेड प्रैक्टिकल 1 पूर्वावलोकन', 'એમ્બેડેડ પ્રેક્ટિકલ 1 પૂર્વાવલોકન'],
         'Open Standalone in New Tab ↗': ['नए टैब में अलग से खोलें ↗', 'નવા ટેબમાં અલગથી ખોલો ↗'],
         'Student IDs: 26GMCA61 | 26GMCA33 | 26GMCA52': ['छात्र आईडी: 26GMCA61 | 26GMCA33 | 26GMCA52', 'વિદ્યાર્થી ID: 26GMCA61 | 26GMCA33 | 26GMCA52'],
+        'Student ID: 26GMCA61': ['छात्र आईडी: 26GMCA61', 'વિદ્યાર્થી ID: 26GMCA61'],
         'Latest News:': ['ताज़ा समाचार:', 'તાજા સમાચાર:'],
         'New Admissions 2026': ['नए प्रवेश 2026', 'નવા પ્રવેશ 2026'],
         'Annual Cultural Event from': ['वार्षिक सांस्कृतिक कार्यक्रम:', 'વાર્ષિક સાંસ્કૃતિક કાર્યક્રમ:'],
@@ -535,7 +536,47 @@
         'Search': ['खोजें', 'શોધો'],
         'Insert': ['डालें', 'દાખલ કરો'],
         'Empty': ['खाली करें', 'ખાલી કરો'],
-        'Drop': ['हटाएँ (Drop)', 'ડ્રોપ (Drop)']
+        'Drop': ['हटाएँ (Drop)', 'ડ્રોપ (Drop)'],
+
+        // Remaining Home, Practicals, Booking, Hub & Footer UI elements
+        'MCA Semester 1 — Web Technology Practicals': ['MCA सेमेस्टर 1 — वेब टेक्नोलॉजी प्रैक्टिकल्स', 'MCA સેમેસ્ટર 1 — વેબ ટેક્નોલોજી પ્રેક્ટિકલ્સ'],
+        'Visits': ['विज़िट्स', 'મુલાકાતો'],
+        'AngularJS Slideshow': ['AngularJS स्लाइडशो', 'AngularJS સ્લાઇડશો'],
+        '● Auto-Playing (4s)': ['● स्वतः चल रहा है (4s)', '● આપમેળે ચાલુ (4s)'],
+        'Next ▶': ['अगला ▶', 'આગળ ▶'],
+        'GMCA Ahmedabad': ['GMCA अहमदाबाद', 'GMCA અમદાવાદ'],
+        ', we provide high-quality education in Computer Applications. Under Principal': [', हम कंप्यूटर एप्लीकेशन्स में उच्च गुणवत्ता वाली शिक्षा प्रदान करते हैं। प्राचार्य', ', અમે કમ્પ્યુટર એપ્લિકેશન્સમાં ઉચ્ચ ગુણવત્તાનું શિક્ષણ પ્રદાન કરીએ છીએ. આચાર્ય'],
+        'Dr. Chetan B. Bhatt': ['डॉ. चेतन बी. भट्ट', 'ડૉ. ચેતન બી. ભટ્ટ'],
+        'and dedicated faculty, students master both theory and hands-on web engineering.': ['और समर्पित संकाय के मार्गदर्शन में छात्र सिद्धांत व व्यावहारिक वेब इंजीनियरिंग में दक्षता प्राप्त करते हैं।', 'અને સમર્પિત પ્રાધ્યાપકોના માર્ગદર્શન હેઠળ વિદ્યાર્થીઓ થિયરી અને પ્રાયોગિક વેબ એન્જિનિયરિંગમાં નિપુણતા મેળવે છે.'],
+        'Academic Curriculum:': ['शैक्षणिक पाठ्यक्रम:', 'શૈક્ષણિક અભ્યાસક્રમ:'],
+        'HTML5 semantic structuring, CSS3 responsive tricolor styling, JavaScript interactivity, AngularJS Single Page Architecture, and PHP 8 server-side runtime execution.': ['HTML5 सेमांटिक संरचना, CSS3 तिरंगा स्टाइलिंग, JavaScript इंटरैक्टिविटी, AngularJS सिंगल पेज आर्किटेक्चर और PHP 8 सर्वर-साइड निष्पादन।', 'HTML5 સિમેન્ટિક માળખું, CSS3 તિરંગા સ્ટાઇલિંગ, JavaScript ઇન્ટરેક્ટિવિટી, AngularJS સિંગલ પેજ આર્કિટેક્ચર અને PHP 8 સર્વર-સાઇડ એક્ઝિક્યુશન.'],
+        'Login Required': ['लॉगिन आवश्यक', 'લૉગિન જરૂરી'],
+        'Account Management:': ['खाता प्रबंधन:', 'ખાતા સંચાલન:'],
+        'Switch active student or admin profiles below, or log in with custom credentials to view personalized submissions.': ['नीचे सक्रिय छात्र या एडमिन प्रोफ़ाइल बदलें, या व्यक्तिगत डेटा देखने के लिए लॉगिन करें।', 'નીચે સક્રિય વિદ્યાર્થી અથવા એડમિન પ્રોફાઇલ બદલો, અથવા વ્યક્તિગત રેકોર્ડ જોવા લૉગ ઇન કરો.'],
+        '— Group 10 Web Technology Practicals & Projects': ['— ग्रुप 10 वेब टेक्नोलॉजी प्रैक्टिकल्स एवं प्रोजेक्ट्स', '— ગ્રુપ 10 વેબ ટેક્નોલોજી પ્રેક્ટિકલ્સ અને પ્રોજેક્ટ્સ'],
+        'e.g. 26GMCA61, 26GMCA33, or 26GMCA52': ['उदा. 26GMCA61, 26GMCA33, या 26GMCA52', 'દા.ત. 26GMCA61, 26GMCA33, અથવા 26GMCA52'],
+        'Design an institutional webpage utilizing pure HTML elements, multi-column tables (': ['शुद्ध HTML तत्वों, मल्टी-कॉलम तालिकाओं (', 'શુદ્ધ HTML તત્વો, મલ્ટી-કોલમ ટેબલ્સ ('],
+        '), text formatting, hyperlinks, and image embedding without relying on external CSS frameworks.': ['), टेक्स्ट फ़ॉर्मेटिंग, हाइपरलिंक और छवि एम्बेडिंग का उपयोग करके बिना बाहरी CSS फ्रेमवर्क के संस्थागत वेबपेज बनाएँ।', '), ટેક્સ્ટ ફોર્મેટિંગ, હાઇપરલિંક્સ અને ઇમેજ એમ્બેડિંગનો ઉપયોગ કરીને બાહ્ય CSS ફ્રેમવર્ક વગર સંસ્થાકીય વેબપેજ બનાવો.'],
+        '🔒 Not Logged In: Please sign in or register a new account on Home before submitting a reservation.': ['🔒 लॉग इन नहीं है: आरक्षण जमा करने से पहले कृपया होम पर साइन इन या पंजीकरण करें।', '🔒 લૉગ ઇન નથી: રિઝર્વેશન સબમિટ કરતા પહેલા કૃપા કરીને હોમ પર સાઇન ઇન અથવા નોંધણી કરો.'],
+        'GN (Standard)': ['GN (सामान्य)', 'GN (સામાન્ય)'],
+        'JavaScript & Grid': ['JavaScript और ग्रिड', 'JavaScript અને ગ્રિડ'],
+        'Just like private call logs, only your personal bookings appear in your dashboard.': ['निजी कॉल लॉग की तरह, आपके डैशबोर्ड में केवल आपकी व्यक्तिगत बुकिंग ही दिखाई देती हैं।', 'ખાનગી કૉલ લૉગની જેમ, તમારા ડેશબોર્ડમાં ફક્ત તમારી પોતાની બુકિંગ્સ જ દેખાય છે.'],
+        'VS Code IDE + Live Runtime': ['VS Code IDE + लाइव रनटाइम', 'VS Code IDE + લાઇવ રનટાઇમ'],
+        'Every PHP practical features a': ['प्रत्येक PHP प्रैक्टिकल में एक', 'દરેક PHP પ્રેક્ટિકલમાં એક'],
+        'dual split-pane': ['दोहरी स्प्लिट-पेन', 'ડ્યુઅલ સ્પ્લिट-પેન'],
+        'architecture: the complete PHP source code highlighted in authentic VS Code colors on the left, and runtime input manipulation with an on-demand': ['संरचना है: बाईं ओर VS Code रंगों में संपूर्ण PHP कोड, और दाईं ओर इनपुट के साथ तुरंत', 'રચના છે: ડાબી બાજુ VS Code રંગોમાં સંપૂર્ણ PHP કોડ, અને જમણી બાજુ ઇનપુટ સાથે તરત જ'],
+        '"▶ Run PHP Script"': ['"▶ PHP स्क्रिप्ट चलाएँ"', '"▶ PHP સ્ક્રિપ્ટ ચલાવો"'],
+        'execution engine on the right.': ['निष्पादन इंजन उपलब्ध है।', 'એક્ઝિક્યુશન એન્જિન ઉપલબ્ધ છે.'],
+        'Basics': ['मूल बातें', 'મૂળભૂત બાબતો'],
+        'Conditionals, iterative loops, and nested ASCII pattern generators.': ['शर्तें, लूप और नेस्टेड ASCII पैटर्न जनरेटर।', 'શરતો, લૂપ્સ અને નેસ્ટેડ ASCII પેટર્ન જનરેટર.'],
+        'Traversing, reversing, merging sorted arrays, and argument processing.': ['ऐरे ट्रैवर्सिंग, रिवर्सिंग, सॉर्ट किए गए ऐरे मर्ज करना और आर्ग्यूमेंट प्रोसेसिंग।', 'એરે ટ્રાવર્સિંગ, રિવર્સિંગ, સોર્ટેડ એરે મર્જ કરવા અને આર્ગ્યુમેન્ટ પ્રોસેસિંગ.'],
+        'Logic & Strings': ['तर्क और स्ट्रिंग्स', 'લોજિક અને સ્ટ્રિંગ્સ'],
+        'Decision making, time greeting, $_POST handling, and string library functions.': ['निर्णय लेना, समय अभिवादन, $_POST हैंडलिंग और स्ट्रिंग लाइब्रेरी फ़ंक्शंस।', 'નિર્ણય લેવા, સમય શુભેચ્છા, $_POST હેન્ડલિંગ અને સ્ટ્રિંગ લાઇબ્રેરી ફંક્શન્સ.'],
+        'MySQL PDO': ['MySQL PDO', 'MySQL PDO'],
+        'MySQL PDO connection architecture, prepared queries, and schema.': ['MySQL PDO कनेक्शन संरचना, प्रीपेयर्ड क्वेरीज़ और स्कीमा।', 'MySQL PDO કનેક્શન માળખું, પ્રિપેર્ડ ક્વેરીઝ અને સ્કીમા.'],
+        'phpMyAdmin (Unified DB)': ['phpMyAdmin (एकीकृत DB)', 'phpMyAdmin (યુનિફાઇડ DB)'],
+        'e.g. station_master': ['उदा. station_master', 'દા.ત. station_master'],
+        'Enter admin password': ['एडमिन पासवर्ड दर्ज करें', 'એડમિન પાસવર્ડ દાખલ કરો']
     };
 
     var origTextMap = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
@@ -704,6 +745,9 @@
     function replaceCommonPatterns(str, lang) {
         var isHi = (lang === 'hi');
         var rules = isHi ? [
+            [/^Logout\s*\((.+)\)$/i, 'लॉगआउट ($1)'],
+            [/^Sign In$/i, 'साइन इन करें'],
+            [/^Photo\s+(\d+)\s+of\s+(\d+)$/i, 'फ़ोटो $1 / $2'],
             [/^Member Profile:\s*(.+)$/i, 'सदस्य प्रोफ़ाइल: $1'],
             [/^Quota:\s*(.+)$/i, 'कोटा: $1'],
             [/^Train #([A-Z0-9-]+)$/i, 'ट्रेन #$1'],
@@ -732,6 +776,9 @@
             [/\bSouthern Railway\b/g, 'दक्षिण रेलवे'],
             [/\bEastern Railway\b/g, 'पूर्व रेलवे']
         ] : [
+            [/^Logout\s*\((.+)\)$/i, 'લૉગઆઉટ ($1)'],
+            [/^Sign In$/i, 'સાઇન ઇન કરો'],
+            [/^Photo\s+(\d+)\s+of\s+(\d+)$/i, 'ફોટો $1 / $2'],
             [/^Member Profile:\s*(.+)$/i, 'સભ્ય પ્રોફાઇલ: $1'],
             [/^Quota:\s*(.+)$/i, 'ક્વોટા: $1'],
             [/^Train #([A-Z0-9-]+)$/i, 'ટ્રેન #$1'],

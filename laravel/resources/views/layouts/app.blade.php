@@ -1149,7 +1149,7 @@
         document.addEventListener('DOMContentLoaded', syncColorblindFromStorage);
     </script>
     <script>window.__LARAVEL_LOCALE__ = @json(app()->getLocale());</script>
-    <script src="{{ asset('js/portal-i18n.js') }}?v=3.1"></script>
+    <script src="{{ asset('js/portal-i18n.js') }}?v=3.2"></script>
     @yield('scripts')
 </body>
 </html>
