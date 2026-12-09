@@ -18,9 +18,81 @@ html {
     -webkit-text-size-adjust: 100%;
 }
 
-/* Colorblind / Monochrome Accessibility Theme (session-only toggle) */
+/* Okabe-Ito High-Contrast Colorblind-Safe Theme (Deuteranopia / Protanopia / Tritanopia Safe) */
 html.colorblind-theme {
-    filter: grayscale(100%) contrast(1.08);
+    --saffron: #E69F00;
+    --saffron-dark: #D55E00;
+    --green: #0072B2;
+    --green-dark: #005AB5;
+    --navy: #0B2545;
+    --navy-dark: #06162B;
+    --light-ash: #EEF5FB;
+}
+
+html.colorblind-theme body {
+    background-color: #EEF5FB;
+    color: #0F172A;
+}
+
+html.colorblind-theme .portal-header,
+html.colorblind-theme .hub-top-nav {
+    background: linear-gradient(135deg, #005AB5, #0072B2) !important;
+    border-bottom: 4px solid #E69F00 !important;
+}
+
+html.colorblind-theme .portal-nav,
+html.colorblind-theme .portal-footer,
+html.colorblind-theme .hub-hero {
+    background: #0B2545 !important;
+    border-color: #E69F00 !important;
+}
+
+html.colorblind-theme .portal-nav .nav-item.active,
+html.colorblind-theme .g10-lang-btn.active {
+    background: #E69F00 !important;
+    color: #0F172A !important;
+    font-weight: 800;
+}
+
+html.colorblind-theme .spa-card,
+html.colorblind-theme .hub-card,
+html.colorblind-theme .metric-card,
+html.colorblind-theme .home-panel-card {
+    border-color: #0072B2 !important;
+    box-shadow: 0 4px 12px rgba(0, 90, 181, 0.12) !important;
+}
+
+html.colorblind-theme .btn-php-action,
+html.colorblind-theme .btn-hub,
+html.colorblind-theme .header-logout-btn {
+    outline: 1.5px solid rgba(15, 23, 42, 0.25);
+}
+
+html.colorblind-theme .status-pill {
+    border: 1.5px solid #0B2545 !important;
+}
+
+html.colorblind-theme .home-hero-banner {
+    background: linear-gradient(135deg, #0B2545, #005AB5) !important;
+    border-left: 6px solid #E69F00 !important;
+}
+
+html.colorblind-theme button[style*="#16A34A"],
+html.colorblind-theme a[style*="#16A34A"] {
+    background: #0072B2 !important;
+    color: #FFFFFF !important;
+}
+
+html.colorblind-theme button[style*="#DC2626"],
+html.colorblind-theme .header-logout-btn {
+    background: #9D174D !important;
+    color: #FFFFFF !important;
+}
+
+html.colorblind-theme button[style*="#D97706"],
+html.colorblind-theme button[style*="#B45309"] {
+    background: #E69F00 !important;
+    color: #0F172A !important;
 }
 
 .g10-lang-switcher {

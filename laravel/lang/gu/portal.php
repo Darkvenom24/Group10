@@ -27,9 +27,9 @@ return [
     'lang_en' => 'English',
     'lang_hi' => 'हिंदी',
     'lang_gu' => 'ગુજરાતી',
-    'colorblind_off' => 'કલરબ્લાઇન્ડ થીમ: બંધ',
-    'colorblind_on' => 'મોનોક્રોમ: ચાલુ',
-    'colorblind_title' => 'કલરબ્લાઇન્ડ-અનુકૂળ મોનોક્રોમ થીમ ચાલુ/બંધ કરો (બ્રાઉઝર બંધ કરતાં રીસેટ થશે)',
+    'colorblind_off' => 'કલરબ્લાઇન્ડ થીમ',
+    'colorblind_on' => 'કલરબ્લાઇન્ડ: ચાલુ',
+    'colorblind_title' => 'કલરબ્લાઇન્ડ-અનુકૂળ થીમ ચાલુ/બંધ કરો (બ્રાઉઝર બંધ કરતાં રીસેટ થશે)',
 
     // System Context Banner
     'active_railway_system' => 'સક્રિય રેલવે સિસ્ટમ:',

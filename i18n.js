@@ -43,8 +43,10 @@
         'PHP Practicals ▾': ['PHP प्रैक्टिकल्स ▾', 'PHP પ્રેક્ટિકલ્સ ▾'],
         'phpMyAdmin': ['phpMyAdmin', 'phpMyAdmin'],
         'Sign In': ['साइन इन', 'સાઇન ઇન'],
-        'Monochrome': ['मोनोक्रोम', 'મોનોક્રોમ'],
-        'Monochrome: ON': ['मोनोक्रोम: चालू', 'મોનોક્રોમ: ચાલુ'],
+        'Colorblind Theme': ['कलरब्लाइंड थीम', 'કલરબ્લાઇન્ડ થીમ'],
+        'Colorblind: ON': ['कलरब्लाइंड: चालू', 'કલરબ્લાઇન્ડ: ચાલુ'],
+        'Monochrome': ['कलरब्लाइंड थीम', 'કલરબ્લાઇન્ડ થીમ'],
+        'Monochrome: ON': ['कलरब्लाइंड: चालू', 'કલરબ્લાઇન્ડ: ચાલુ'],
         'Colorblind': ['कलरब्लाइंड', 'કલરબ્લાઇન્ડ'],
 
         // Mega Menu Subheadings & Practical Titles
@@ -342,6 +344,15 @@
         'SR-MAS • Southern Railway': ['SR-MAS • दक्षिण रेलवे', 'SR-MAS • દક્ષિણ રેલવે'],
         'ER-HWH • Eastern Railway': ['ER-HWH • पूर्व रेलवे', 'ER-HWH • પૂર્વ રેલવે'],
         'Ahmedabad Division': ['अहमदाबाद मंडल', 'અમદાવાદ ડિવિઝન'],
+        'Ahmedabad': ['अहमदाबाद', 'અમદાવાદ'],
+        'New Delhi': ['नई दिल्ली', 'નવી દિલ્હી'],
+        'Mumbai CSMT': ['मुंबई CSMT', 'મુંબઈ CSMT'],
+        'Chennai Central': ['चेन्नई सेंट्रल', 'ચેન્નઈ સેન્ટ્રલ'],
+        'Howrah': ['हावड़ा', 'હાવડા'],
+        'Across 5 Divisions': ['सभी 5 मंडलों में', 'તમામ 5 ડિવિઝનમાં'],
+        'Min 100 Entries/User Satisfied ✔': ['प्रति उपयोगकर्ता न्यूनतम 100 प्रविष्टियाँ पूर्ण ✔', 'દરેક વપરાશકર્તા માટે 100+ એન્ટ્રીઓ પૂર્ણ ✔'],
+        'Switch to Vaibhav': ['वैभव पर स्विच करें', 'વૈભવ પર સ્વિચ કરો'],
+        'Open Admin Panel (Laravel Hub)': ['एडमिन पैनल खोलें (लारवेल हब)', 'એડમિન પેનલ ખોલો (લારાવેલ હબ)'],
         'Delhi Division': ['दिल्ली मंडल', 'દિલ્હી ડિવિઝન'],
         'Mumbai Division': ['मुंबई मंडल', 'મુંબઈ ડિવિઝન'],
         'Chennai Division': ['चेन्नई मंडल', 'ચેન્નઈ ડિવિઝન'],
@@ -666,9 +677,9 @@
             btn.classList.toggle('is-active', cbOn);
             var lbl = btn.querySelector('.g10-theme-lbl');
             if (lbl) {
-                var baseTxt = cbOn ? 'Monochrome: ON' : 'Monochrome';
-                if (lang === 'hi') baseTxt = cbOn ? 'मोनोक्रोम: चालू' : 'मोनोक्रोम';
-                if (lang === 'gu') baseTxt = cbOn ? 'મોનોક્રોમ: ચાલુ' : 'મોનોક્રોમ';
+                var baseTxt = cbOn ? 'Colorblind: ON' : 'Colorblind Theme';
+                if (lang === 'hi') baseTxt = cbOn ? 'कलरब्लाइंड: चालू' : 'कलरब्लाइंड थीम';
+                if (lang === 'gu') baseTxt = cbOn ? 'કલરબ્લાઇન્ડ: ચાલુ' : 'કલરબ્લાઇન્ડ થીમ';
                 lbl.textContent = baseTxt;
             }
         });

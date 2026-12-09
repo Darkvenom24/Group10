@@ -16,7 +16,43 @@
     </script>
     <style>
         html.colorblind-theme {
-            filter: grayscale(100%) contrast(1.08);
+            --navy: #0B2545;
+            --navy-dark: #06162B;
+            --navy-light: #005AB5;
+            --saffron: #E69F00;
+            --saffron-dark: #D55E00;
+            --green: #0072B2;
+            --green-dark: #005AB5;
+            --bg-light: #EEF5FB;
+            --border-color: #93C5FD;
+        }
+        html.colorblind-theme body {
+            background-color: #EEF5FB;
+            color: #0F172A;
+        }
+        html.colorblind-theme .flag-strip {
+            background: linear-gradient(90deg, #E69F00 33.3%, #FFFFFF 33.3%, #FFFFFF 66.6%, #0072B2 66.6%);
+        }
+        html.colorblind-theme .top-header,
+        html.colorblind-theme .footer {
+            background: linear-gradient(135deg, #0B2545 0%, #005AB5 100%) !important;
+        }
+        html.colorblind-theme .badge-green,
+        html.colorblind-theme .alert-success {
+            background: #DBEAFE !important;
+            color: #004488 !important;
+            border-color: #0072B2 !important;
+        }
+        html.colorblind-theme .badge-admin,
+        html.colorblind-theme .alert-error {
+            background: #FCE7F3 !important;
+            color: #831843 !important;
+            border-color: #AA3377 !important;
+        }
+        html.colorblind-theme .btn-saffron,
+        html.colorblind-theme .lang-link.active {
+            background: #E69F00 !important;
+            color: #0F172A !important;
         }
         .access-pill-btn {
             background: rgba(255, 255, 255, 0.14);

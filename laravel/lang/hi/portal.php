@@ -27,9 +27,9 @@ return [
     'lang_en' => 'English',
     'lang_hi' => 'हिंदी',
     'lang_gu' => 'ગુજરાતી',
-    'colorblind_off' => 'कलरब्लाइंड थीम: बंद',
-    'colorblind_on' => 'मोनोक्रोम: चालू',
-    'colorblind_title' => 'कलरब्लाइंड-अनुकूल मोनोक्रोम थीम बदलें (ब्राउज़र बंद करने पर रीसेट हो जाती है)',
+    'colorblind_off' => 'कलरब्लाइंड थीम',
+    'colorblind_on' => 'कलरब्लाइंड: चालू',
+    'colorblind_title' => 'कलरब्लाइंड-अनुकूल थीम बदलें (ब्राउज़र बंद करने पर रीसेट हो जाती है)',
 
     // System Context Banner
     'active_railway_system' => 'सक्रिय रेलवे प्रणाली:',

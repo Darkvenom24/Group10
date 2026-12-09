@@ -27,9 +27,9 @@ return [
     'lang_en' => 'English',
     'lang_hi' => 'हिंदी',
     'lang_gu' => 'ગુજરાતી',
-    'colorblind_off' => 'Colorblind Theme: OFF',
-    'colorblind_on' => 'Monochrome: ON',
-    'colorblind_title' => 'Toggle colorblind-friendly monochrome theme (resets when browser closes)',
+    'colorblind_off' => 'Colorblind Theme',
+    'colorblind_on' => 'Colorblind: ON',
+    'colorblind_title' => 'Toggle colorblind-safe Okabe-Ito Blue/Amber theme (resets when browser closes)',
 
     // System Context Banner
     'active_railway_system' => 'Active Railway System:',
