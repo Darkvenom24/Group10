@@ -7,10 +7,10 @@
     
     <div style="text-align: center; margin-bottom: 24px;">
         <h1 style="font-size: 26px; font-weight: 800; color: var(--navy); margin-bottom: 6px;">
-            Indian Railways Portal Authentication Gateway
+            {{ __('portal.login_heading') }}
         </h1>
         <p style="color: var(--text-muted); font-size: 14px;">
-            Government MCA College, Maninagar (GMCA) • Group 10 Laravel Practical
+            {{ __('portal.login_subheading') }}
         </p>
     </div>
 
@@ -19,7 +19,7 @@
         <div class="card" style="margin-bottom: 0;">
             <div class="card-header">
                 <div class="card-title">
-                    <span>🔐</span> Sign In to Account
+                    <span>🔐</span> {{ __('portal.sign_in') }}
                 </div>
             </div>
 
@@ -27,7 +27,7 @@
                 @csrf
 
                 <div class="form-group">
-                    <label class="form-label" for="username">Username or Enrollment:</label>
+                    <label class="form-label" for="username">{{ __('portal.username_label') }}</label>
                     <input type="text" name="username" id="username" class="form-control" placeholder="e.g. ridham61 or station_master" value="{{ old('username') }}" required autofocus>
                     @error('username')
                         <span style="color: #DC2626; font-size: 11.5px; margin-top: 4px; display: block;">{{ $message }}</span>
@@ -35,7 +35,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="password">Password:</label>
+                    <label class="form-label" for="password">{{ __('portal.password_label') }}</label>
                     <input type="password" name="password" id="password" class="form-control" placeholder="Default: password123" required>
                     <span style="font-size: 11px; color: var(--text-muted); margin-top: 4px; display: block;">Default password for all test accounts is <code>password123</code></span>
                 </div>

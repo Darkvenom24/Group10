@@ -117,7 +117,12 @@
     // =========================================================================
     // 2. APPLICATION INITIALIZATION & REAL-TIME UNIFIED DB SYNC
     // =========================================================================
-    app.run(['$rootScope', '$location', '$window', 'AuthService', 'RailwayService', function ($rootScope, $location, $window, AuthService, RailwayService) {
+    app.run(['$rootScope', '$location', '$window', '$timeout', 'AuthService', 'RailwayService', function ($rootScope, $location, $window, $timeout, AuthService, RailwayService) {
+        $rootScope.$on('$viewContentLoaded', function () {
+            $timeout(function () {
+                if (window.G10Accessibility) window.G10Accessibility.applyAll();
+            }, 60);
+        });
         $rootScope.accessDeniedNotice = '';
         $rootScope.currentUser = AuthService.getCurrentUser();
 

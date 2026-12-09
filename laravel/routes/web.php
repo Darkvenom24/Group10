@@ -12,6 +12,9 @@ use App\Http\Controllers\PhpPracticalsController;
 // Core Hub & Authentication Routes
 // -----------------------------------------------------------------------------
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/locale/{locale}', [HomeController::class, 'switchLocale'])
+    ->whereIn('locale', ['en', 'hi', 'gu'])
+    ->name('locale.switch');
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');

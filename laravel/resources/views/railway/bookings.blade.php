@@ -14,16 +14,16 @@
                 <span style="color: var(--text-muted);">Master Bookings Dataset</span>
             </div>
             <h1 style="font-size: 24px; font-weight: 800; color: var(--navy); margin: 0;">
-                Indian Railways Master Reservations (Requirements 3 & 4)
+                {{ __('portal.master_bookings_title') }}
             </h1>
         </div>
 
         <div style="display: flex; gap: 10px; align-items: center;">
             <a href="{{ route('railway.index') }}" class="btn btn-saffron">
-                <span>+</span> Book New Ticket
+                <span>+</span> {{ __('portal.nav_book_ticket') }}
             </a>
             <a href="{{ route('railway.systems') }}" class="btn btn-outline">
-                <span>🏢</span> 5 Divisions (Req 6)
+                <span>🏢</span> {{ __('portal.nav_divisions') }}
             </a>
         </div>
     </div>

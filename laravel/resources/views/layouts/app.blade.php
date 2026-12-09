@@ -1,11 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Group 10 — Indian Railways Portal & Practicals Hub | GMCA Laravel')</title>
+    <title>@yield('title', __('portal.app_title'))</title>
+    <script>
+        (function () {
+            try {
+                if (sessionStorage.getItem('g10_colorblind_mode') === '1') {
+                    document.documentElement.classList.add('colorblind-theme');
+                }
+            } catch (e) {}
+        })();
+    </script>
     <style>
+        html.colorblind-theme {
+            filter: grayscale(100%) contrast(1.08);
+        }
+        .access-pill-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            transition: background 0.15s ease;
+        }
+        .access-pill-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        .lang-group {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            padding: 2px;
+            gap: 2px;
+        }
+        .lang-link {
+            color: #E2E8F0;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .lang-link.active {
+            background: var(--saffron);
+            color: #0F172A;
+        }
         :root {
             --navy: #000080;
             --navy-dark: #00004d;
@@ -592,10 +644,10 @@
             <div class="branding-wrap">
                 <div class="rail-emblem">🚆</div>
                 <div>
-                    <div class="brand-title">INDIAN RAILWAYS RESERVATION PORTAL</div>
+                    <div class="brand-title">{{ __('portal.app_title') }}</div>
                     <div class="brand-subtitle">
-                        <span>Government MCA College, Maninagar</span>
-                        <span class="badge-academic">Group 10 — Laravel Framework MVC</span>
+                        <span>{{ __('portal.college_name') }}</span>
+                        <span class="badge-academic">{{ __('portal.laravel_badge') }}</span>
                     </div>
                 </div>
             </div>
@@ -614,7 +666,7 @@
                 <div class="system-pill-dropdown" onclick="toggleDropdown('systemMenu')">
                     <span style="font-size: 14px;">🏢</span>
                     <div>
-                        <div style="font-size: 10px; color: #FED7AA; text-transform: uppercase; font-weight: 700;">Division System</div>
+                        <div style="font-size: 10px; color: #FED7AA; text-transform: uppercase; font-weight: 700;">{{ __('portal.division_system') }}</div>
                         <div style="font-weight: 700;">{{ $activeSys->division }} ({{ $activeSys->code }}) ▾</div>
                     </div>
 
@@ -641,12 +693,12 @@
                         <img src="{{ asset($currentUser->avatar) }}" onerror="this.src='{{ asset('images/temp.jpeg') }}'" alt="User" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--saffron);">
                         <div>
                             <div style="font-size: 10px; color: #CBD5E1;">
-                                {{ $currentUser->isStationMaster() ? 'ADMIN (STATION MASTER)' : 'ACTIVE USER' }}
+                                {{ $currentUser->isStationMaster() ? __('portal.admin_role_badge') : __('portal.active_user') }}
                             </div>
                             <div style="font-weight: 700;">{{ $currentUser->name }} ▾</div>
                         </div>
                     @else
-                        <span>👤 Sign In</span>
+                        <span>👤 {{ __('portal.sign_in') }}</span>
                     @endif
 
                     <div id="userMenu" class="dropdown-menu" style="right: 0;">
@@ -667,11 +719,25 @@
                             </a>
                         @endforeach
                         <div style="padding: 8px 12px; background: #F8FAFC; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-between;">
-                            <a href="{{ route('login') }}" style="font-size: 12px; color: var(--navy); text-decoration: none; font-weight: 600;">Sign In Page</a>
-                            <a href="{{ route('logout') }}" style="font-size: 12px; color: #DC2626; text-decoration: none; font-weight: 600;">Logout</a>
+                            <a href="{{ route('login') }}" style="font-size: 12px; color: var(--navy); text-decoration: none; font-weight: 600;">{{ __('portal.sign_in_page') }}</a>
+                            <a href="{{ route('logout') }}" style="font-size: 12px; color: #DC2626; text-decoration: none; font-weight: 600;">{{ __('portal.logout') }}</a>
                         </div>
                     </div>
                 </div>
+
+                <!-- 3. 3-Language Switcher (EN / Hindi / Gujarati) -->
+                @php $curLoc = app()->getLocale(); @endphp
+                <div class="lang-group" title="{{ __('portal.language') }}">
+                    <a href="{{ route('locale.switch', 'en') }}" class="lang-link {{ $curLoc === 'en' ? 'active' : '' }}">EN</a>
+                    <a href="{{ route('locale.switch', 'hi') }}" class="lang-link {{ $curLoc === 'hi' ? 'active' : '' }}">हिंदी</a>
+                    <a href="{{ route('locale.switch', 'gu') }}" class="lang-link {{ $curLoc === 'gu' ? 'active' : '' }}">ગુજરાતી</a>
+                </div>
+
+                <!-- 4. Colorblind Monochrome Theme Toggle (Session-only: resets when browser closes & restarts) -->
+                <button type="button" id="colorblindToggleBtn" onclick="toggleColorblindTheme()" class="access-pill-btn" title="{{ __('portal.colorblind_title') }}">
+                    <span>👁️</span>
+                    <span id="colorblindBtnLabel">{{ __('portal.colorblind_off') }}</span>
+                </button>
             </div>
         </div>
     </header>
@@ -682,31 +748,31 @@
             <ul class="nav-links">
                 <li class="nav-item">
                     <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">
-                        <span>🏠</span> Home Hub
+                        <span>🏠</span> {{ __('portal.nav_home') }}
                     </a>
                 </li>
 
                 <!-- Indian Railways Dropdown -->
                 <li class="nav-item">
                     <a href="{{ route('railway.index') }}" class="nav-link {{ request()->is('railway*') ? 'active' : '' }}">
-                        <span>🎫</span> Railway Portal ▾
+                        <span>🎫</span> {{ __('portal.nav_railway') }} ▾
                     </a>
                     <ul class="nav-subnav">
                         <li>
                             <a href="{{ route('railway.index') }}">
-                                <span>Book New Ticket</span>
+                                <span>{{ __('portal.nav_book_ticket') }}</span>
                                 <span class="subnav-badge">Form</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('railway.bookings') }}">
-                                <span>Master Bookings List</span>
+                                <span>{{ __('portal.nav_master_bookings') }}</span>
                                 <span class="subnav-badge">100+ Pagination</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('railway.systems') }}">
-                                <span>5 Railway Divisions</span>
+                                <span>{{ __('portal.nav_divisions') }}</span>
                                 <span class="subnav-badge">Req 6</span>
                             </a>
                         </li>
@@ -716,7 +782,7 @@
                 <!-- Practicals Dropdown -->
                 <li class="nav-item">
                     <a href="#" class="nav-link {{ request()->is('practicals*') ? 'active' : '' }}">
-                        <span>📚</span> Practicals ▾
+                        <span>📚</span> {{ __('portal.nav_practicals') }} ▾
                     </a>
                     <ul class="nav-subnav">
                         <li><a href="{{ route('practicals.p1') }}">Practical 1 (HTML Webpage) <span class="subnav-badge">HTML</span></a></li>
@@ -730,7 +796,7 @@
                 <!-- PHP Practicals Dropdown -->
                 <li class="nav-item">
                     <a href="{{ route('php.index') }}" class="nav-link {{ request()->is('php*') ? 'active' : '' }}">
-                        <span>🐘</span> PHP Practicals ▾
+                        <span>🐘</span> {{ __('portal.nav_php_practicals') }} ▾
                     </a>
                     <ul class="nav-subnav">
                         <li><a href="{{ route('php.index') }}">PHP Practicals Hub <span class="subnav-badge">Overview</span></a></li>
@@ -751,7 +817,7 @@
                 <!-- Team Members Dropdown -->
                 <li class="nav-item">
                     <a href="{{ route('members.index') }}" class="nav-link {{ request()->is('members*') ? 'active' : '' }}">
-                        <span>👥</span> Team Group 10 ▾
+                        <span>👥</span> {{ __('portal.nav_team') }} ▾
                     </a>
                     <ul class="nav-subnav">
                         <li><a href="{{ route('members.show', 1) }}">Ridham Bambhaniya <span class="subnav-badge">26GMCA61</span></a></li>
@@ -765,7 +831,7 @@
             <!-- Quick Book Button -->
             <div>
                 <a href="{{ route('railway.index') }}" class="btn btn-saffron btn-sm">
-                    <span>+</span> Book Train Ticket
+                    <span>+</span> {{ __('portal.btn_book_train') }}
                 </a>
             </div>
         </div>
@@ -776,12 +842,12 @@
         <div class="system-banner-inner">
             <div style="display: flex; align-items: center; gap: 8px;">
                 <span>🟢</span>
-                <span>Active Railway System: <strong>{{ $activeSys->name }}</strong></span>
-                <span class="badge badge-navy" style="font-size: 11px;">Zone: {{ $activeSys->zone }}</span>
+                <span>{{ __('portal.active_railway_system') }} <strong>{{ $activeSys->name }}</strong></span>
+                <span class="badge badge-navy" style="font-size: 11px;">{{ __('portal.zone') }} {{ $activeSys->zone }}</span>
             </div>
             <div style="display: flex; align-items: center; gap: 12px;">
-                <span>Designated Admin (Station Master): <strong>{{ $activeSys->station_master_name }}</strong></span>
-                <a href="{{ route('railway.systems') }}" style="color: var(--green-dark); font-weight: 700; text-decoration: underline;">Change System (Req 6)</a>
+                <span>{{ __('portal.designated_admin') }} <strong>{{ $activeSys->station_master_name }}</strong></span>
+                <a href="{{ route('railway.systems') }}" style="color: var(--green-dark); font-weight: 700; text-decoration: underline;">{{ __('portal.change_system') }}</a>
             </div>
         </div>
     </div>
@@ -818,7 +884,7 @@
         <div class="footer-inner">
             <div>
                 <div style="font-size: 16px; font-weight: 800; color: #FFFFFF; margin-bottom: 8px;">
-                    Government MCA College, Maninagar (GMCA)
+                    {{ __('portal.footer_college') }}
                 </div>
                 <p style="margin-bottom: 12px; font-size: 13px;">
                     K.K. Shastri Educational Campus, Khokhra Road, Maninagar (East), Ahmedabad - 380008, Gujarat.<br>
@@ -833,7 +899,7 @@
             </div>
 
             <div>
-                <div style="font-size: 14px; font-weight: 700; color: #FFFFFF; margin-bottom: 8px;">Group 10 Team</div>
+                <div style="font-size: 14px; font-weight: 700; color: #FFFFFF; margin-bottom: 8px;">{{ __('portal.footer_team') }}</div>
                 <ul style="list-style: none; font-size: 13px; line-height: 1.8;">
                     <li><strong>Ridham Bambhaniya</strong> (`26GMCA61`) - Team Lead</li>
                     <li><strong>Riya Thakkar</strong> (`26GMCA33`) - Core Member</li>
@@ -842,7 +908,7 @@
             </div>
 
             <div>
-                <div style="font-size: 14px; font-weight: 700; color: #FFFFFF; margin-bottom: 8px;">Evaluation Specs</div>
+                <div style="font-size: 14px; font-weight: 700; color: #FFFFFF; margin-bottom: 8px;">{{ __('portal.footer_specs') }}</div>
                 <ul style="list-style: none; font-size: 12.5px; line-height: 1.8;">
                     <li>✔ Full Project Converted to Laravel</li>
                     <li>✔ Total 5 Users (3 Members + 1 Admin)</li>
@@ -854,7 +920,7 @@
             </div>
         </div>
         <div style="max-width: 1400px; margin: 20px auto 0; padding-top: 15px; border-top: 1px solid #334155; text-align: center; font-size: 12px; color: #64748B;">
-            © 2025–2026 Government MCA College, Maninagar — Group 10 WTP Practical Laravel Submission.
+            {{ __('portal.footer_copy') }}
         </div>
     </footer>
 
@@ -873,6 +939,35 @@
                 document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show'));
             }
         }
+
+        function syncColorblindBtnUI() {
+            var isOn = document.documentElement.classList.contains('colorblind-theme');
+            var lbl = document.getElementById('colorblindBtnLabel');
+            var btn = document.getElementById('colorblindToggleBtn');
+            if (lbl) {
+                lbl.textContent = isOn ? @json(__('portal.colorblind_on')) : @json(__('portal.colorblind_off'));
+            }
+            if (btn) {
+                btn.style.background = isOn ? '#FFFFFF' : 'rgba(255, 255, 255, 0.14)';
+                btn.style.color = isOn ? '#0F172A' : '#FFFFFF';
+            }
+        }
+
+        function toggleColorblindTheme() {
+            var html = document.documentElement;
+            var nextOn = !html.classList.contains('colorblind-theme');
+            html.classList.toggle('colorblind-theme', nextOn);
+            try {
+                if (nextOn) {
+                    sessionStorage.setItem('g10_colorblind_mode', '1');
+                } else {
+                    sessionStorage.removeItem('g10_colorblind_mode');
+                }
+            } catch (e) {}
+            syncColorblindBtnUI();
+        }
+
+        document.addEventListener('DOMContentLoaded', syncColorblindBtnUI);
     </script>
     @yield('scripts')
 </body>

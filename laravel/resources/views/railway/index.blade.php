@@ -40,7 +40,7 @@
         <div class="card" style="margin-bottom: 0;">
             <div class="card-header">
                 <div class="card-title">
-                    <span>🎫</span> Passenger Reservation Form (Practical 3 & 12 In Laravel)
+                    <span>🎫</span> {{ __('portal.booking_portal_title') }}
                 </div>
                 <span class="badge badge-saffron">Instant PNR & E-Ticket</span>
             </div>

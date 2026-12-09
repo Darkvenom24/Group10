@@ -64,4 +64,15 @@ class HomeController extends Controller
 
         return view('home', compact('activeSystem', 'allSystems', 'allUsers', 'stats', 'teamMembers'));
     }
+
+    public function switchLocale(string $locale)
+    {
+        if (!in_array($locale, ['en', 'hi', 'gu'], true)) {
+            $locale = 'en';
+        }
+        session(['locale' => $locale]);
+        app()->setLocale($locale);
+
+        return redirect()->back()->with('success', __('portal.locale_changed'));
+    }
 }

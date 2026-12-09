@@ -13,7 +13,7 @@
                     Requirement 6: Multiple Systems with Dedicated Admins (Station Masters)
                 </span>
                 <h1 style="font-size: 26px; font-weight: 800; color: #FFFFFF; margin: 4px 0 8px;">
-                    5 Distinct Indian Railways Division Systems
+                    {{ __('portal.all_systems_title') }}
                 </h1>
                 <p style="color: #CBD5E1; font-size: 14px; margin: 0; max-width: 800px;">
                     Just like selecting different libraries in a Library Management System gives data of that specific library with its assigned Librarian, 

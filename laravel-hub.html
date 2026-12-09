@@ -4,9 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Group 10 Hub — Multi-System Railway Portal in Laravel | GMCA</title>
-    <link rel="stylesheet" href="style.css?v=3.2">
+    <link rel="stylesheet" href="style.css?v=3.7">
+    <script src="i18n.js?v=1.0"></script>
     <script src="php_engine.js"></script>
     <style>
+        html.colorblind-theme {
+            filter: grayscale(100%) contrast(1.08);
+        }
         :root {
             --saffron: #FF9933;
             --saffron-dark: #D97706;
@@ -376,6 +380,14 @@
                     🚪 Logout
                 </button>
             </div>
+            <div class="g10-lang-switcher" title="Switch Language (English / Hindi / Gujarati)">
+                <button type="button" data-g10-lang="en" onclick="G10Accessibility.setLang('en')" class="g10-lang-btn active">EN</button>
+                <button type="button" data-g10-lang="hi" onclick="G10Accessibility.setLang('hi')" class="g10-lang-btn">हिंदी</button>
+                <button type="button" data-g10-lang="gu" onclick="G10Accessibility.setLang('gu')" class="g10-lang-btn">ગુજરાતી</button>
+            </div>
+            <button type="button" data-g10-theme-toggle onclick="G10Accessibility.toggleColorblind()" class="g10-theme-btn" title="Toggle Monochrome / Colorblind Theme (resets on browser restart)">
+                <span>👁️</span> <span class="g10-theme-lbl">Monochrome</span>
+            </button>
         </div>
     </header>
 
