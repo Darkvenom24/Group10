@@ -1,12 +1,59 @@
+<!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
     <script id="spa-bridge">
     if (window.location.search.indexOf('standalone=true') === -1) {
         window.location.replace('index.html#/practical/1');
     }
 </script>
     <title>Group-10 Webpage</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3.9">
+    <script src="i18n.js?v=5.3"></script>
+    <style>
+        html.colorblind-theme body {
+            background: #000000 !important;
+            color: #FFFFFF !important;
+        }
+        html.colorblind-theme table {
+            background: #0B0F17 !important;
+            color: #FFFFFF !important;
+            border-color: #38BDF8 !important;
+        }
+        html.colorblind-theme tr[bgcolor="orange"] {
+            background: #000000 !important;
+            border-bottom: 4px solid #FFD400 !important;
+        }
+        html.colorblind-theme tr[bgcolor="orange"] font {
+            color: #FFD400 !important;
+        }
+        html.colorblind-theme tr[bgcolor="#000080"] {
+            background: #0B0F17 !important;
+        }
+        html.colorblind-theme tr[bgcolor="lightgreen"] {
+            background: #000000 !important;
+            border-top: 4px solid #38BDF8 !important;
+        }
+        html.colorblind-theme tr[bgcolor="lightgreen"] font {
+            color: #FFFFFF !important;
+        }
+        html.colorblind-theme td, html.colorblind-theme th {
+            color: #FFFFFF !important;
+            border-color: #334155 !important;
+        }
+        html.colorblind-theme h2, html.colorblind-theme b {
+            color: #FFD400 !important;
+        }
+        html.colorblind-theme input[type="submit"] {
+            background: #FFD400 !important;
+            color: #000000 !important;
+            font-weight: 800 !important;
+            border: 2px solid #FFFFFF !important;
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 
 <body>

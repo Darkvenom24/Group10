@@ -440,7 +440,102 @@
         'Database:': ['डेटाबेस:', 'ડેટાબેઝ:'],
         'Server:': ['सर्वर:', 'સર્વર:'],
         'Return to Portal': ['पोर्टल पर लौटें', 'પોર્ટલ પર પાછા જાઓ'],
-        'MyAdmin': ['MyAdmin', 'MyAdmin']
+        'MyAdmin': ['MyAdmin', 'MyAdmin'],
+
+        // Members & About Us Full Details
+        'Ridham Bambhaniya': ['रिधम बंभानिया', 'રિધમ બંભાણિયા'],
+        'Riya Thakkar': ['रिया ठक्कर', 'રિયા ઠક્કર'],
+        'Vaibhav Senjaliya': ['वैभव सेनजलिया', 'વૈભવ સેંજલિયા'],
+        'Group 10 Team Members & Academic Roles': ['ग्रुप 10 टीम के सदस्य और शैक्षणिक भूमिकाएँ', 'ગ્રુપ 10 ટીમના સભ્યો અને શૈક્ષણિક ભૂમિકાઓ'],
+        'MCA 2025–2026': ['MCA 2025–2026', 'MCA 2025–2026'],
+        'We are Master of Computer Applications (MCA) Semester 1 candidates at': ['हम मास्टर ऑफ कंप्यूटर एप्लीकेशन्स (MCA) सेमेस्टर 1 के छात्र हैं, संस्थान:', 'અમે માસ્ટર ઓફ કમ્પ્યુટર એપ્લિકેશન્સ (MCA) સેમેસ્ટર 1 ના વિદ્યાર્થીઓ છીએ, સંસ્થા:'],
+        '. This project consolidates all syllabus practicals (HTML, CSS, JavaScript, AngularJS, PHP, and MySQL) under a single responsive architecture.': ['. यह प्रोजेक्ट सभी पाठ्यक्रम प्रैक्टिकल्स (HTML, CSS, JavaScript, AngularJS, PHP और MySQL) को एक एकीकृत उत्तरदायी संरचना में जोड़ता है।', '. આ પ્રોજેક્ટ તમામ અભ્યાસક્રમ પ્રેક્ટિકલ્સ (HTML, CSS, JavaScript, AngularJS, PHP અને MySQL) ને એક રિસ્પોન્સિવ આર્કિટેક્ચરમાં એકત્ર કરે છે.'],
+        'Team Lead / Layout Architect': ['टीम लीड / लेआउट आर्किटेक्ट', 'ટીમ લીડ / લેઆઉટ આર્કિટેક્ટ'],
+        'Frontend & Logic Developer': ['फ्रंटएंड और लॉजिक डेवलपर', 'ફ્રન્ટએન્ડ અને લોજિક ડેવલપર'],
+        'Full Stack & System Integrator': ['फुल स्टैक और सिस्टम इंटीग्रेटर', 'ફુલ સ્ટેક અને સિસ્ટમ ઇન્ટિગ્રેટર'],
+        'Developer': ['डेवलपर', 'ડેવલપર'],
+        'Developer & Integrator': ['डेवलपर और इंटीग्रेटर', 'ડેવલપર અને ઇન્ટિગ્રેટર'],
+        'Practical 1 (HTML table structure), Practical 2 (Tricolor styling), Core CSS layout design.': ['प्रैक्टिकल 1 (HTML टेबल संरचना), प्रैक्टिकल 2 (तिरंगा स्टाइलिंग), कोर CSS लेआउट डिज़ाइन।', 'પ્રેક્ટિકલ 1 (HTML ટેબલ માળખું), પ્રેક્ટિકલ 2 (તિરંગા સ્ટાઇલિંગ), કોર CSS લેઆઉટ ડિઝાઇન.'],
+        'Practical 3 (Railway booking portal, fare calculator, validation), localStorage persistence.': ['प्रैक्टिकल 3 (रेलवे बुकिंग पोर्टल, किराया कैलकुलेटर, सत्यापन), लोकल स्टोरेज डेटा सहेजना।', 'પ્રેક્ટિકલ 3 (રેલવે બુકિંગ પોર્ટલ, ભાડા કેલ્ક્યુલેટર, ચકાસણી), લોકલ સ્ટોરેજ પર્સિસ્ટન્સ.'],
+        'Practical 4 (Calculator), PHP Practicals 9-12 runner engine & AngularJS SPA architecture.': ['प्रैक्टिकल 4 (कैलकुलेटर), PHP प्रैक्टिकल्स 9-12 रनर इंजन और AngularJS SPA आर्किटेक्चर।', 'પ્રેક્ટિકલ 4 (કેલ્ક્યુલેટર), PHP પ્રેક્ટિકલ્સ 9-12 રનર એન્જિન અને AngularJS SPA આર્કિટેક્ચર.'],
+        'MCA Semester 1 candidate at GMCA specializing in modern web design, responsive layouts, and Indian tricolor UI aesthetics.': ['GMCA में MCA सेमेस्टर 1 के छात्र, आधुनिक वेब डिज़ाइन, रिस्पॉन्सिव लेआउट और भारतीय तिरंगा UI डिज़ाइन में विशेषज्ञ।', 'GMCA ખાતે MCA સેમેસ્ટર 1 ના વિદ્યાર્થી, આધુનિક વેબ ડિઝાઇન, રિસ્પોન્સિવ લેઆઉટ અને ભારતીય તિરંગા UI માં નિષ્ણાત.'],
+        'MCA Semester 1 candidate at GMCA passionate about frontend interaction, form validations, and user-centric web applications.': ['GMCA में MCA सेमेस्टर 1 की छात्रा, फ्रंटएंड इंटरैक्शन, फॉर्म सत्यापन और उपयोगकर्ता-केंद्रित वेब ऐप्स में विशेषज्ञ।', 'GMCA ખાતે MCA સેમેસ્ટર 1 ની વિદ્યાર્થિની, ફ્રન્ટએન્ડ ઇન્ટરેક્શન, ફોર્મ ચકાસણી અને યુઝર-સેન્ટ્રિક વેબ એપ્સમાં કુશળ.'],
+        'MCA Semester 1 candidate at GMCA focused on full stack development, relational databases, PHP, and AngularJS SPA engineering.': ['GMCA में MCA सेमेस्टर 1 के छात्र, फुल स्टैक डेवलपमेंट, रिलेशनल डेटाबेस, PHP और AngularJS SPA में विशेषज्ञ।', 'GMCA ખાતે MCA સેમેસ્ટર 1 ના વિદ્યાર્થી, ફુલ સ્ટેક ડેવલપમેન્ટ, રિલેશનલ ડેટાબેઝ, PHP અને AngularJS SPA માં નિષ્ણાત.'],
+        'Responsibilities:': ['ज़िम्मेदारियाँ:', 'જવાબદારીઓ:'],
+        'Full Profile →': ['पूर्ण प्रोफ़ाइल →', 'સંપૂર્ણ પ્રોફાઇલ →'],
+        'Enrollment No:': ['नामांकन संख्या:', 'એનરોલમેન્ટ નંબર:'],
+        'College:': ['कॉलेज:', 'કૉલેજ:'],
+        'Government MCA College, Maninagar (K.K. Shastri Campus)': ['गवर्नमेंट एमसीए कॉलेज, मणिनगर (के. के. शास्त्री परिसर)', 'ગવર્નમેન્ટ MCA કૉલેજ, મણિનગર (કે. કે. શાસ્ત્રી કેમ્પસ)'],
+        'Program:': ['कार्यक्रम:', 'અભ્યાસક્રમ:'],
+        'Master of Computer Applications (MCA) — Semester 1': ['मास्टर ऑफ कंप्यूटर एप्लीकेशन्स (MCA) — सेमेस्टर 1', 'માસ્ટર ઓફ કમ્પ્યુટર એપ્લિકેશન્સ (MCA) — સેમેસ્ટર 1'],
+        'Bio:': ['परिचय:', 'પરિચય:'],
+        '← All Members': ['← सभी सदस्य', '← બધા સભ્યો'],
+        '🚆 Railway Booking Portal →': ['🚆 रेलवे बुकिंग पोर्टल →', '🚆 રેલવે બુકિંગ પોર્ટલ →'],
+
+        // Practical 1 Page (Embedded iframe & SPA wrapper)
+        'Embedded Practical 1 Preview': ['एम्बेडेड प्रैक्टिकल 1 पूर्वावलोकन', 'એમ્બેડેડ પ્રેક્ટિકલ 1 પૂર્વાવલોકન'],
+        'Open Standalone in New Tab ↗': ['नए टैब में अलग से खोलें ↗', 'નવા ટેબમાં અલગથી ખોલો ↗'],
+        'Student IDs: 26GMCA61 | 26GMCA33 | 26GMCA52': ['छात्र आईडी: 26GMCA61 | 26GMCA33 | 26GMCA52', 'વિદ્યાર્થી ID: 26GMCA61 | 26GMCA33 | 26GMCA52'],
+        'Latest News:': ['ताज़ा समाचार:', 'તાજા સમાચાર:'],
+        'New Admissions 2026': ['नए प्रवेश 2026', 'નવા પ્રવેશ 2026'],
+        'Annual Cultural Event from': ['वार्षिक सांस्कृतिक कार्यक्रम:', 'વાર્ષિક સાંસ્કૃતિક કાર્યક્રમ:'],
+        '30 Sept to 5 Oct 2026': ['30 सितंबर से 5 अक्टूबर 2026', '30 સપ્ટેમ્બર થી 5 ઓક્ટોબર 2026'],
+        'Seminar on AI -': ['AI पर सेमिनार -', 'AI પર સેમિનાર -'],
+        '15th Oct': ['15 अक्टूबर', '15 ઓક્ટોબર'],
+        'About Our Institute': ['हमारे संस्थान के बारे में', 'અમારી સંસ્થા વિશે'],
+        'At Government MCA College, Maninagar, we provide high-quality education in the field of Computer Applications. Our experienced faculties, and Principal Dr. Chetan B. Bhatt, are dedicated to imparting practical and theoretical knowledge.': ['गवर्नमेंट एमसीए कॉलेज, मणिनगर में हम कंप्यूटर एप्लीकेशन्स के क्षेत्र में उच्च गुणवत्ता वाली शिक्षा प्रदान करते हैं। हमारे अनुभवी संकाय और प्राचार्य डॉ. चेतन बी. भट्ट व्यावहारिक एवं सैद्धांतिक ज्ञान प्रदान करने के लिए समर्पित हैं।', 'ગવર્નમેન્ટ MCA કૉલેજ, મણિનગર ખાતે અમે કમ્પ્યુટર એપ્લિકેશન્સ ક્ષેત્રે ઉચ્ચ ગુણવત્તાનું શિક્ષણ પ્રદાન કરીએ છીએ. અમારા અનુભવી પ્રાધ્યાપકો અને આચાર્ય ડૉ. ચેતન બી. ભટ્ટ પ્રાયોગિક અને સૈદ્ધાંતિક જ્ઞાન આપવા સમર્પિત છે.'],
+        'Our Mission': ['हमारा मिशन', 'અમારું મિશન'],
+        'We aim to produce skilled professionals who excel in their respective fields. With state-of-the-art infrastructure and innovative teaching methods, we strive for academic excellence.': ['हमारा लक्ष्य ऐसे कुशल पेशेवर तैयार करना है जो अपने क्षेत्र में उत्कृष्ट प्रदर्शन करें। आधुनिक बुनियादी ढांचे और नवीन शिक्षण विधियों के साथ हम शैक्षणिक उत्कृष्टता के लिए प्रयासरत हैं।', 'અમારો ઉદ્દેશ્ય એવા કુશળ વ્યાવસાયિકો તૈયાર કરવાનો છે જેઓ પોતાના ક્ષેત્રમાં શ્રેષ્ઠ પ્રદર્શન કરે. અદ્યતન સુવિધાઓ અને નવીન શિક્ષણ પદ્ધતિઓ સાથે અમે શૈક્ષણિક શ્રેષ્ઠતા માટે પ્રયત્નશીલ છીએ.'],
+        'To equip our students with good knowledge, skills and attitude to solve real-life problems in the domain of computer application.': ['छात्रों को कंप्यूटर अनुप्रयोग के क्षेत्र में वास्तविक समस्याओं को हल करने हेतु ज्ञान, कौशल और दृष्टिकोण से सशक्त बनाना।', 'વિદ્યાર્થીઓને કમ્પ્યુટર એપ્લિકેશન ક્ષેત્રે વાસ્તવિક સમસ્યાઓ ઉકેલવા જ્ઞાન, કૌશલ્ય અને અભિગમથી સજ્જ કરવા.'],
+        'To establish industry-acadamia interaction to facilitate the students to work proficiently in the industrial environment.': ['छात्रों को औद्योगिक वातावरण में दक्षता से कार्य करने हेतु उद्योग-अकादमिक संवाद स्थापित करना।', 'વિદ્યાર્થીઓ ઉદ્યોગના વાતાવરણમાં કાર્યક્ષમ રીતે કામ કરી શકે તે માટે ઉદ્યોગ-શૈક્ષણિક સંવાદ સ્થાપિત કરવો.'],
+        'To imbibe high moral values and professional ethics.': ['उच्च नैतिक मूल्यों और व्यावसायिक नैतिकता का समावेश करना।', 'ઉચ્ચ નૈતિક મૂલ્યો અને વ્યાવસાયિક નીતિમત્તા કેળવવી.'],
+        'To provide a conducive environment so as to achieve excellence in teaching learning, and research and development activities.': ['शिक्षण, अधिगम तथा अनुसंधान एवं विकास गतिविधियों में उत्कृष्टता प्राप्त करने हेतु अनुकूल वातावरण प्रदान करना।', 'શિક્ષણ, અધ્યયન અને સંશોધન તથા વિકાસ પ્રવૃત્તિઓમાં શ્રેષ્ઠતા પ્રાપ્ત કરવા સાનુકૂળ વાતાવરણ પૂરું પાડવું.'],
+        'Contact Us': ['संपर्क करें', 'અમારો સંપર્ક કરો'],
+        'Name:': ['नाम:', 'નામ:'],
+        'Message:': ['संदेश:', 'સંદેશ:'],
+        'Submit': ['सबमिट करें', 'સબમિટ કરો'],
+        'Important Links:': ['महत्वपूर्ण लिंक:', 'મહત્વની લિંક્સ:'],
+        '© 2026 Government MCA College, Maninagar. All Rights Reserved.': ['© 2026 गवर्नमेंट एमसीए कॉलेज, मणिनगर। सर्वाधिकार सुरक्षित।', '© 2026 ગવર્નમેન્ટ MCA કૉલેજ, મણિનગર. સર્વ હક્ક અબાધિત.'],
+
+        // Table Statuses, Quotas, Classes & Actions
+        'Confirmed': ['पुष्ट (Confirmed)', 'કન્ફર્મ (Confirmed)'],
+        'Pending': ['लंबित (Pending)', 'બાકી (Pending)'],
+        'Waiting': ['प्रतीक्षा सूची', 'પ્રતીક્ષા યાદી'],
+        'Waiting List': ['प्रतीक्षा सूची (WL)', 'પ્રતીક્ષા યાદી (WL)'],
+        'Waitlisted': ['प्रतीक्षा सूची (WL)', 'પ્રતીક્ષા યાદી (WL)'],
+        'WL': ['प्रतीक्षा (WL)', 'પ્રતીક્ષા (WL)'],
+        'RAC': ['आरएसी (RAC)', 'આરએસી (RAC)'],
+        'Cancelled': ['रद्द (Cancelled)', 'રદ (Cancelled)'],
+        'Booked by:': ['द्वारा बुक:', 'દ્વારા બુક:'],
+        'Verified': ['सत्यापित', 'ચકાસાયેલ'],
+        'Available': ['उपलब्ध', 'ઉપલબ્ધ'],
+        'Booked': ['बुक किया गया', 'બુક થયેલ'],
+        'Completed': ['पूर्ण', 'પૂર્ણ'],
+        'Active': ['सक्रिय', 'સક્રિય'],
+        'Inactive': ['निष्क्रिय', 'નિષ્ક્રિય'],
+        'General': ['सामान्य', 'સામાન્ય'],
+        'Tatkal': ['तत्काल', 'તત્કાલ'],
+        'Ladies': ['महिला', 'મહિલા'],
+        'Senior Citizen': ['वरिष्ठ नागरिक', 'વરિષ્ઠ નાગરિક'],
+        'Male': ['पुरुष', 'પુરુષ'],
+        'Female': ['महिला', 'સ્ત્રી'],
+        'Other': ['अन्य', 'અન્ય'],
+        'Sleeper': ['स्लीपर', 'સ્લીપર'],
+        'First AC': ['प्रथम AC', 'પ્રથમ AC'],
+        'Second AC': ['द्वितीय AC', 'દ્વિતીય AC'],
+        'Third AC': ['तृतीय AC', 'તૃતીય AC'],
+        'Chair Car': ['चेयर कार', 'ચેર કાર'],
+        'Executive CC': ['एग्ज़ीक्यूटिव CC', 'એક્ઝિક્યુટિવ CC'],
+        'Copy': ['कॉपी', 'કોપી'],
+        'Edit': ['संपादित करें', 'સંપાદિત કરો'],
+        'Delete': ['हटाएँ', 'કાઢી નાખો'],
+        'Slip': ['स्लिप', 'સ્લિપ'],
+        'Browse': ['ब्राउज़ करें', 'બ્રાઉઝ કરો'],
+        'Structure': ['संरचना', 'સ્ટ્રક્ચર'],
+        'Search': ['खोजें', 'શોધો'],
+        'Insert': ['डालें', 'દાખલ કરો'],
+        'Empty': ['खाली करें', 'ખાલી કરો'],
+        'Drop': ['हटाएँ (Drop)', 'ડ્રોપ (Drop)']
     };
 
     var origTextMap = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
@@ -609,7 +704,13 @@
     function replaceCommonPatterns(str, lang) {
         var isHi = (lang === 'hi');
         var rules = isHi ? [
-            [/\bShowing\s+(\d+)\s+to\s+(\d+)\s+of\s+(\d+)\s+results\s*\(Page\s+(\d+)\s+of\s+(\d+)\)/gi, 'दिखा रहे हैं $1 से $2 (कुल $3 परिणाम, पृष्ठ $4 / $5)'],
+            [/^Member Profile:\s*(.+)$/i, 'सदस्य प्रोफ़ाइल: $1'],
+            [/^Quota:\s*(.+)$/i, 'कोटा: $1'],
+            [/^Train #([A-Z0-9-]+)$/i, 'ट्रेन #$1'],
+            [/^Admin:\s*(.+)$/i, 'एडमिन: $1'],
+            [/^(\d+)\s+yrs\s*•\s*(Male|Female|Other)$/i, '$1 वर्ष • $2'],
+            [/^26GMCA(\d+)\s*•\s*(.+)$/i, '26GMCA$1 • $2'],
+            [/^Showing\s+(\d+)\s+to\s+(\d+)\s+of\s+(\d+)\s+results\s*\(Page\s+(\d+)\s+of\s+(\d+)\)/gi, 'दिखा रहे हैं $1 से $2 (कुल $3 परिणाम, पृष्ठ $4 / $5)'],
             [/^Total System Reservations:\s*(\d+)\s*Tickets?\s*Across\s*5\s*Divisions$/i, 'कुल सिस्टम आरक्षण: सभी 5 मंडलों में $1 टिकट'],
             [/^Master Admin Active\s*\((\d+)\s*Tickets?\)$/i, 'मास्टर एडमिन सक्रिय ($1 टिकट)'],
             [/^Showing all\s+(\d+)\s+seeded ticket reservations across all\s+(\d+)\s+divisions$/i, 'सभी $2 मंडलों में सभी $1 सीडेड टिकट आरक्षण दिखा रहे हैं'],
@@ -631,7 +732,13 @@
             [/\bSouthern Railway\b/g, 'दक्षिण रेलवे'],
             [/\bEastern Railway\b/g, 'पूर्व रेलवे']
         ] : [
-            [/\bShowing\s+(\d+)\s+to\s+(\d+)\s+of\s+(\d+)\s+results\s*\(Page\s+(\d+)\s+of\s+(\d+)\)/gi, 'બતાવી રહ્યા છીએ $1 થી $2 (કુલ $3 પરિણામો, પેજ $4 / $5)'],
+            [/^Member Profile:\s*(.+)$/i, 'સભ્ય પ્રોફાઇલ: $1'],
+            [/^Quota:\s*(.+)$/i, 'ક્વોટા: $1'],
+            [/^Train #([A-Z0-9-]+)$/i, 'ટ્રેન #$1'],
+            [/^Admin:\s*(.+)$/i, 'એડમિન: $1'],
+            [/^(\d+)\s+yrs\s*•\s*(Male|Female|Other)$/i, '$1 વર્ષ • $2'],
+            [/^26GMCA(\d+)\s*•\s*(.+)$/i, '26GMCA$1 • $2'],
+            [/^Showing\s+(\d+)\s+to\s+(\d+)\s+of\s+(\d+)\s+results\s*\(Page\s+(\d+)\s+of\s+(\d+)\)/gi, 'બતાવી રહ્યા છીએ $1 થી $2 (કુલ $3 પરિણામો, પેજ $4 / $5)'],
             [/^Total System Reservations:\s*(\d+)\s*Tickets?\s*Across\s*5\s*Divisions$/i, 'કુલ સિસ્ટમ બુકિંગ્સ: બધા 5 ડિવિઝનમાં $1 ટિકિટો'],
             [/^Master Admin Active\s*\((\d+)\s*Tickets?\)$/i, 'માસ્ટર એડમિન સક્રિય ($1 ટિકિટો)'],
             [/^Showing all\s+(\d+)\s+seeded ticket reservations across all\s+(\d+)\s+divisions$/i, 'બધા $2 ડિવિઝનમાં તમામ $1 સીડેડ ટિકિટ બુકિંગ્સ બતાવી રહ્યા છીએ'],
@@ -705,11 +812,31 @@
             if (el.closest('pre, code, .code-preview, .php-code-box, .php-output-box, .ide-code-pane, .ide-output-pane, [data-no-i18n], .g10-lang-switcher')) {
                 return true;
             }
-            if (el.closest('tbody td') && !el.closest('button, a')) {
-                return true;
-            }
         }
         return false;
+    }
+
+    function isRecordDataCell(el) {
+        if (!el || !el.closest) return false;
+        var inRecordTable = el.closest('.table-responsive tbody td, .hub-table tbody td, .pma-data-row td, #bookingsTableBody td, table.php-table tbody td');
+        if (!inRecordTable) return false;
+        if (el.closest('button, a, .pma-row-btn, .status-pill, .php-badge, .hub-badge, .class-badge, .badge')) {
+            return false;
+        }
+        return true;
+    }
+
+    function lookupTableSemantic(rawNormalized, lang) {
+        if (!rawNormalized) return null;
+        if (rawNormalized === 'Ridham Bambhaniya' || rawNormalized === 'Riya Thakkar' || rawNormalized === 'Vaibhav Senjaliya') {
+            return null;
+        }
+        var hit = t(rawNormalized, lang);
+        if (hit) return hit;
+        if (/^(Quota:|Booked by:|Train #|Admin:|\d+\s+yrs|\d+\s+(Tickets?|bookings?|Entries|Accounts|Divisions))/.test(rawNormalized)) {
+            return lookupTranslation(rawNormalized, lang);
+        }
+        return null;
     }
 
     function translateDom(rootNode, lang) {
@@ -740,7 +867,9 @@
                 continue;
             }
             var normalized = base.replace(/\s+/g, ' ').trim();
-            var translated = lookupTranslation(normalized, lang);
+            var translated = isRecordDataCell(parent)
+                ? lookupTableSemantic(normalized, lang)
+                : lookupTranslation(normalized, lang);
             if (translated) {
                 var leading = base.match(/^\s*/)[0];
                 var trailing = base.match(/\s*$/)[0];
@@ -751,6 +880,28 @@
                 if (node.nodeValue !== base) node.nodeValue = base;
                 if (lastAppliedTextMap) lastAppliedTextMap.set(node, base);
             }
+        }
+
+        if (origPlaceholderMap && rootNode.querySelectorAll) {
+            rootNode.querySelectorAll('input[type="submit"], input[type="button"]').forEach(function (btn) {
+                var val = btn.value || '';
+                if (!val) return;
+                if (!origPlaceholderMap.has(btn)) {
+                    origPlaceholderMap.set(btn, val);
+                    if (lastAppliedPlaceholderMap) lastAppliedPlaceholderMap.set(btn, val);
+                }
+                var baseVal = origPlaceholderMap.get(btn);
+                if (lang === 'en') {
+                    if (btn.value !== baseVal) btn.value = baseVal;
+                    return;
+                }
+                var tVal = lookupTranslation(baseVal.replace(/\s+/g, ' ').trim(), lang);
+                if (tVal && btn.value !== tVal) {
+                    btn.value = tVal;
+                } else if (!tVal && btn.value !== baseVal) {
+                    btn.value = baseVal;
+                }
+            });
         }
 
         if (origPlaceholderMap && rootNode.querySelectorAll) {

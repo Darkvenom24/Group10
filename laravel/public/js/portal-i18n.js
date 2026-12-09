@@ -306,8 +306,77 @@
         'Practical 11.2 Date/Time & Contextual Greeting': ['प्रैक्टिकल 11.2 दिनांक/समय और अभिवादन', 'પ્રેક્ટિકલ 11.2 તારીખ/સમય અને શુભેચ્છા'],
         'Practical 11.3 User Profile Web Page & ID Card': ['प्रैक्टिकल 11.3 उपयोगकर्ता प्रोफ़ाइल और आईडी कार्ड', 'પ્રેક્ટિકલ 11.3 વપરાશકર્તા પ્રોફાઇલ અને ID કાર્ડ'],
         'Practical 11.4 5 PHP String Operations': ['प्रैक्टिकल 11.4 5 PHP स्ट्रिंग ऑपरेशंस', 'પ્રેક્ટિકલ 11.4 5 PHP સ્ટ્રિંગ ઓપરેશન્સ'],
-        'Practical 12 (Core) Database Connection & CRUD': ['प्रैक्टिकल 12 (मुख्य) डेटाबेस कनेक्शन और CRUD', 'પ્રેક્ટિકલ 12 (મુખ્ય) ડેટાબેઝ કનેक्शन અને CRUD'],
-        'phpMyAdmin Explorer Relational Table Inspector': ['phpMyAdmin एक्सप्लोरर रिलेशनल टेबल इंस्पेक्टर', 'phpMyAdmin એક્સપ્લોરર રિલેશનલ ટેબલ ઇન્સ્પેક્ટર']
+        'Practical 12 (Core) Database Connection & CRUD': ['प्रैक्टिकल 12 (मुख्य) डेटाबेस कनेक्शन और CRUD', 'પ્રેક્ટિકલ 12 (મુખ્ય) ડેટાબેઝ કનેક્શન અને CRUD'],
+        'phpMyAdmin Explorer Relational Table Inspector': ['phpMyAdmin एक्सप्लोरर रिलेशनल टेबल इंस्पेक्टर', 'phpMyAdmin એક્સપ્લોરર રિલેશનલ ટેબલ ઇન્સ્પેક્ટર'],
+
+        // Members & About Us (Laravel)
+        'Ridham Bambhaniya': ['रिधम बंभानिया', 'રિધમ બંભાણિયા'],
+        'Riya Thakkar': ['रिया ठक्कर', 'રિયા ઠક્કર'],
+        'Vaibhav Senjaliya': ['वैभव सेनजलिया', 'વૈભવ સેંજલિયા'],
+        'Group 10 Academic Development Team': ['ग्रुप 10 शैक्षणिक विकास टीम', 'ગ્રુપ 10 શૈક્ષણિક વિકાસ ટીમ'],
+        'Master of Computer Applications (MCA) — Academic Year 2025–2026': ['मास्टर ऑफ कंप्यूटर एप्लीकेशन्स (MCA) — शैक्षणिक वर्ष 2025–2026', 'માસ્ટર ઓફ કમ્પ્યુટર એપ્લિકેશન્સ (MCA) — શૈક્ષણિક વર્ષ 2025–2026'],
+        'Team Lead / Practical 1 & 2 Lead': ['टीम लीड / प्रैक्टिकल 1 व 2 प्रमुख', 'ટીમ લીડ / પ્રેક્ટિકલ 1 અને 2 લીડ'],
+        'Practical 3 Ticket Portal & Logic Lead': ['प्रैक्टिकल 3 टिकट पोर्टल एवं लॉजिक प्रमुख', 'પ્રેક્ટિકલ 3 ટિકિટ પોર્ટલ અને લોજિક લીડ'],
+        'Practical 4 Calculator & Laravel Integration': ['प्रैक्टिकल 4 कैलकुलेटर एवं लारवेल इंटीग्रेशन', 'પ્રેક્ટિકલ 4 કેલ્ક્યુલેટર અને લારાવેલ ઇન્ટિગ્રેશન'],
+        'Passionate about web systems architecture, full-stack design patterns, and institutional portals.': ['वेब सिस्टम आर्किटेक्चर, फुल-स्टैक डिज़ाइन पैटर्न और संस्थागत पोर्टल के प्रति उत्साही।', 'વેબ સિસ્ટમ આર્કિટેક્ચર, ફુલ-સ્ટેક ડિઝાઇન પેટર્ન અને સંસ્થાકીય પોર્ટલ્સ માટે ઉત્સાહી.'],
+        'Focuses on dynamic frontend state management, reservation calculations, and user interface workflows.': ['डायनामिक फ्रंटएंड स्टेट प्रबंधन, आरक्षण गणना और यूजर इंटरफेस वर्कफ़्लो पर केंद्रित।', 'ડાયનામિક ફ્રન્ટએન્ડ સ્ટેટ મેનેજમેન્ટ, રિઝર્વેશન ગણતરીઓ અને યુઝર ઇન્ટરફેસ વર્કફ્લો પર ધ્યાન કેન્દ્રિત કરે છે.'],
+        'Specialized in backend APIs, database indexing, mathematical expression parsers, and Laravel Eloquent pagination.': ['बैकएंड APIs, डेटाबेस इंडेक्सिंग, गणितीय एक्सप्रेशन पार्सर और लारवेल एलोक्यूएंट पेजिनेशन में विशेषज्ञ।', 'બેકએન્ડ APIs, ડેટાબેઝ ઇન્ડેક્સિંગ, ગાણિતિક પાર્સર અને લારાવેલ એલોક્વન્ટ પેજિનેશનમાં નિષ્ણાત.'],
+        'Designed Practical 1 HTML Table-based institutional structure.': ['प्रैक्टिकल 1 HTML टेबल-आधारित संस्थागत संरचना डिज़ाइन की।', 'પ્રેક્ટિકલ 1 HTML ટેબલ આધારિત સંસ્થાકીય માળખું ડિઝાઇન કર્યું.'],
+        'Authored Practical 2 CSS Box Model and Indian Tricolor design system.': ['प्रैक्टिकल 2 CSS बॉक्स मॉडल और भारतीय तिरंगा डिज़ाइन सिस्टम तैयार किया।', 'પ્રેક્ટિકલ 2 CSS બોક્સ મોડેલ અને ભારતીય તિરંગા ડિઝાઇન સિસ્ટમ બનાવી.'],
+        'Configured Laravel multi-system routing and Station Master administrative roles.': ['लारवेल मल्टी-सिस्टम रूटिंग और स्टेशन मास्टर एडमिन भूमिकाएँ कॉन्फ़िगर कीं।', 'લારાવેલ મલ્ટી-સિસ્ટમ રૂટિંગ અને સ્ટેશન માસ્ટર એડમિન ભૂમિકાઓ ગોઠવી.'],
+        'Engineered Practical 3 Indian Railways dynamic ticket reservation workflow.': ['प्रैक्टिकल 3 भारतीय रेलवे डायनामिक टिकट आरक्षण वर्कफ़्लो बनाया।', 'પ્રેક્ટિકલ 3 ભારતીય રેલવે ડાયનેમિક ટિકિટ રિઝર્વેશન વર્કફ્લો તૈયાર કર્યો.'],
+        'Implemented real-time fare computation and class/quota pricing matrices.': ['रीयल-टाइम किराया गणना और श्रेणी/कोटा मूल्य मैट्रिक्स लागू किया।', 'રીઅલ-ટાઇમ ભાડા ગણતરી અને ક્લાસ/ક્વોટા પ્રાઇસિંગ મેટ્રિક્સ અમલમાં મૂક્યું.'],
+        'Structured Laravel Eloquent relationships between users and railway systems.': ['उपयोगकर्ताओं और रेलवे प्रणालियों के बीच लारवेल एलोक्यूएंट संबंध संरचित किए।', 'વપરાશકર્તાઓ અને રેલવે સિસ્ટમ્સ વચ્ચે લારાવેલ એલોક્વન્ટ સંબંધો ગોઠવ્યા.'],
+        'Built Practical 4 interactive keypad calculator with keyboard event listeners.': ['कीबोर्ड इवेंट लिसनर के साथ प्रैक्टिकल 4 इंटरैक्टिव कीपैड कैलकुलेटर बनाया।', 'કીબોર્ડ ઇવેન્ટ લિસનર્સ સાથે પ્રેક્ટિકલ 4 ઇન્ટરેક્ટિવ કીપેડ કેલ્ક્યુલેટર બનાવ્યું.'],
+        'Engineered Laravel Eloquent pagination engine across 500+ realistic reservation records.': ['500+ यथार्थवादी आरक्षण रिकॉर्ड पर लारवेल एलोक्यूएंट पेजिनेशन इंजन विकसित किया।', '500+ વાસ્તવિક રિઝર્વેશન રેકોર્ડ્સ પર લારાવેલ એલોક્વન્ટ પેજિનેશન એન્જિન વિકસાવ્યું.'],
+        'Implemented PHP 9-12 practicals suite, CRUD actions, and phpMyAdmin explorer clone.': ['PHP 9-12 प्रैक्टिकल्स सूट, CRUD क्रियाएँ और phpMyAdmin एक्सप्लोरर क्लोन लागू किया।', 'PHP 9-12 પ્રેક્ટિકલ્સ સૂટ, CRUD ક્રિયાઓ અને phpMyAdmin એક્સપ્લોરર ક્લોન અમલમાં મૂક્યું.'],
+        'Curriculum Practicals Assigned:': ['आवंटित पाठ्यक्रम प्रैक्टिकल्स:', 'ફાળવેલ અભ્યાસક્રમ પ્રેક્ટિકલ્સ:'],
+        'View Full Profile Dossier →': ['पूर्ण प्रोफ़ाइल विवरण देखें →', 'સંપૂર્ણ પ્રોફાઇલ વિગતો જુઓ →'],
+        'Switch Account': ['खाता बदलें', 'ખાતું બદલો'],
+        '← Back to Team Overview': ['← टीम अवलोकन पर लौटें', '← ટીમ પરિચય પર પાછા જાઓ'],
+        'INSTITUTION': ['संस्थान', 'સંસ્થા'],
+        'ACADEMIC PROGRAM': ['शैक्षणिक कार्यक्रम', 'શૈક્ષણિક અભ્યાસક્રમ'],
+        'OFFICIAL EMAIL': ['आधिकारिक ईमेल', 'અધિકૃત ઈમેલ'],
+        'DATABASE BOOKINGS (REQ 3)': ['डेटाबेस बुकिंग (Req 3)', 'ડેટાબેઝ બુકિંગ્સ (Req 3)'],
+        'Curricular Practicals & System Responsibilities:': ['पाठ्यक्रम प्रैक्टिकल्स और सिस्टम ज़िम्मेदारियाँ:', 'અભ્યાસક્રમ પ્રેક્ટિકલ્સ અને સિસ્ટમ જવાબદારીઓ:'],
+        'Technology Stack & Skills:': ['टेक्नोलॉजी स्टैक और कौशल:', 'ટેક્નોલોજી સ્ટેક અને કૌશલ્યો:'],
+        'View this candidate\'s 105 ticket reservation entries with Laravel pagination:': ['लारवेल पेजिनेशन के साथ इस छात्र की 105 टिकट आरक्षण प्रविष्टियाँ देखें:', 'લારાવેલ પેજિનેશન સાથે આ વિદ્યાર્થીની 105 ટિકિટ રિઝર્વેશન એન્ટ્રીઓ જુઓ:'],
+
+        // Practical 1 Blade Details
+        'MCA Semester 1/2 • Government MCA College, Maninagar Institutional Showcase': ['MCA सेमेस्टर 1/2 • गवर्नमेंट एमसीए कॉलेज, मणिनगर संस्थागत प्रदर्शनी', 'MCA સેમેસ્ટર 1/2 • ગવર્નમેન્ટ MCA કૉલેજ, મણિનગર સંસ્થાકીય પ્રદર્શન'],
+        'Lead: Ridham Bambhaniya (26GMCA61)': ['प्रमुख: रिधम बंभानिया (26GMCA61)', 'લીડ: રિધમ બંભાણિયા (26GMCA61)'],
+        'K.K. Shastri Educational Campus, Khokhra Road, Maninagar (E), Ahmedabad - 380008, Gujarat': ['के. के. शास्त्री शैक्षणिक परिसर, खोखरा रोड, मणिनगर (पूर्व), अहमदाबाद - 380008, गुजरात', 'કે. કે. શાસ્ત્રી શૈક્ષણિક કેમ્પસ, ખોખરા રોડ, મણિનગર (પૂર્વ), અમદાવાદ - 380008, ગુજરાત'],
+        'ESTD. 2012': ['स्थापना 2012', 'સ્થાપના 2012'],
+        'Government MCA College, Maninagar is Gujarat\'s premier state institution dedicated exclusively to postgraduate education in Computer Applications. Affiliated with Gujarat Technological University (GTU) and approved by AICTE, New Delhi.': ['गवर्नमेंट एमसीए कॉलेज, मणिनगर गुजरात का प्रमुख सरकारी संस्थान है जो कंप्यूटर एप्लीकेशन्स में स्नातकोत्तर शिक्षा के लिए समर्पित है। गुजरात टेक्नोलॉजिकल यूनिवर्सिटी (GTU) से संबद्ध एवं AICTE, नई दिल्ली द्वारा अनुमोदित।', 'ગવર્નમેન્ટ MCA કૉલેજ, મણિનગર ગુજરાતની અગ્રણી સરકારી સંસ્થા છે જે કમ્પ્યુટર એપ્લિકેશન્સમાં અનુસ્નાતક શિક્ષણ માટે સમર્પિત છે. GTU સાથે સંલગ્ન અને AICTE, નવી દિલ્હી દ્વારા માન્ય.'],
+        'Master of Computer Applications (MCA)': ['मास्टर ऑफ कंप्यूटर एप्लीकेशन्स (MCA)', 'માસ્ટર ઓફ કમ્પ્યુટર એપ્લિકેશન્સ (MCA)'],
+        'Integrated MCA (Lateral Entry)': ['एकीकृत MCA (लेटरल एंट्री)', 'ઇન્ટિગ્રેટેડ MCA (લેટરલ એન્ટ્રી)'],
+        '60 Seats': ['60 सीटें', '60 બેઠકો'],
+        '30 Seats': ['30 सीटें', '30 બેઠકો'],
+        '2 Years (4 Semesters)': ['2 वर्ष (4 सेमेस्टर)', '2 વર્ષ (4 સેમેસ્ટર)'],
+        '2 Years': ['2 वर्ष', '2 વર્ષ'],
+        'High-performance computing laboratory with Gigabit LAN network.': ['गीगाबिट LAN नेटवर्क के साथ उच्च-प्रदर्शन कंप्यूटिंग प्रयोगशाला।', 'ગીગાબીટ LAN નેટવર્ક સાથે હાઇ-પર્ફોર્મન્સ કમ્પ્યુટિંગ લેબોરેટરી.'],
+        'Dedicated Web Technology and Open Source Software development cell.': ['समर्पित वेब टेक्नोलॉजी और ओपन सोर्स सॉफ्टवेयर विकास प्रकोष्ठ।', 'સમર્પિત વેબ ટેક્નોલોજી અને ઓપન સોર્સ સોફ્ટવેર ડેવલપમેન્ટ સેલ.'],
+        'Air-conditioned seminar hall and central digital library access.': ['वातानुकूलित सेमिनार हॉल और केंद्रीय डिजिटल पुस्तकालय सुविधा।', 'એર-કન્ડિશન્ડ સેમિનાર હોલ અને કેન્દ્રીય ડિજિટલ લાઇબ્રેરી સુવિધા.'],
+        'Practical 1 HTML Institutional Layout Submission • Group 10 Laravel Portal': ['प्रैक्टिकल 1 HTML संस्थागत लेआउट प्रस्तुति • ग्रुप 10 लारवेल पोर्टल', 'પ્રેક્ટિકલ 1 HTML સંસ્થાકીય લેઆઉટ રજૂઆત • ગ્રુપ 10 લારાવેલ પોર્ટલ'],
+
+        // Statuses & DB Table Terms
+        'Confirmed': ['पुष्ट (Confirmed)', 'કન્ફર્મ (Confirmed)'],
+        'Pending': ['लंबित (Pending)', 'બાકી (Pending)'],
+        'RAC': ['आरएसी (RAC)', 'આરએસી (RAC)'],
+        'Waiting List': ['प्रतीक्षा सूची (WL)', 'પ્રતીક્ષા યાદી (WL)'],
+        'Waitlisted': ['प्रतीक्षा सूची (WL)', 'પ્રતીક્ષા યાદી (WL)'],
+        'Cancelled': ['रद्द (Cancelled)', 'રદ (Cancelled)'],
+        'Active': ['सक्रिय', 'સક્રિય'],
+        'Verified': ['सत्यापित', 'ચકાસાયેલ'],
+        'Slip': ['स्लिप', 'સ્લિપ'],
+        'Edit': ['संपादित करें', 'સંપાદિત કરો'],
+        'GN': ['सामान्य (GN)', 'સામાન્ય (GN)'],
+        'TQ': ['तत्काल (TQ)', 'તત્કાલ (TQ)'],
+        'LD': ['महिला (LD)', 'મહિલા (LD)'],
+        'SS': ['वरिष्ठ (SS)', 'વરિષ્ઠ (SS)'],
+        'Male': ['पुरुष', 'પુરુષ'],
+        'Female': ['महिला', 'સ્ત્રી'],
+        'Other': ['अन्य', 'અન્ય']
     };
 
     function t(key, lang) {
@@ -339,6 +408,9 @@
             [/^Logged In:\s*(.+)$/i, 'लॉग इन: $1'],
             [/^Log in as\s+(.+)$/i, '$1 के रूप में लॉग इन करें'],
             [/^View (.+?)'s Bookings Dataset\s*→$/i, '$1 की बुकिंग सूची देखें →'],
+            [/^(\d+)\s+Tickets Saved\s*\(Min\s*(\d+)\s*✔\)$/i, '$1 टिकट सहेजे गए (न्यूनतम $2 ✔)'],
+            [/^Train #([A-Z0-9-]+)$/i, 'ट्रेन #$1'],
+            [/^(\d+)\s+yrs\s*•\s*(Male|Female|Other)$/i, '$1 वर्ष • $2'],
             [/^✔ Req 3:\s*Min (\d+) Entries\s*\((\d+) Total\)$/i, '✔ Req 3: न्यूनतम $1 प्रविष्टियाँ (कुल $2)']
         ] : [
             [/^Select Train in (.+?) Division:\s*\*$/i, 'ટ્રેન પસંદ કરો ($1 ડિવિઝન): *'],
@@ -361,6 +433,9 @@
             [/^Logged In:\s*(.+)$/i, 'લૉગ ઇન: $1'],
             [/^Log in as\s+(.+)$/i, '$1 તરીકે લૉગ ઇન કરો'],
             [/^View (.+?)'s Bookings Dataset\s*→$/i, '$1 ની બુકિંગ યાદી જુઓ →'],
+            [/^(\d+)\s+Tickets Saved\s*\(Min\s*(\d+)\s*✔\)$/i, '$1 ટિકિટો સાચવેલ (ઓછામાં ઓછી $2 ✔)'],
+            [/^Train #([A-Z0-9-]+)$/i, 'ટ્રેન #$1'],
+            [/^(\d+)\s+yrs\s*•\s*(Male|Female|Other)$/i, '$1 વર્ષ • $2'],
             [/^✔ Req 3:\s*Min (\d+) Entries\s*\((\d+) Total\)$/i, '✔ Req 3: ઓછામાં ઓછી $1 એન્ટ્રીઓ (કુલ $2)']
         ];
 
@@ -397,6 +472,25 @@
         return replacePatterns(norm, lang);
     }
 
+    function isLaravelRecordCell(p) {
+        if (!p || !p.closest) return false;
+        if (!p.closest('tbody td')) return false;
+        if (p.closest('button, a, .badge, .status-pill')) return false;
+        // Skip only if inside a table that lists DB rows (keep layout tables like Practical 1 translatable!)
+        return Boolean(p.closest('table.data-table, table.table, table[data-records-table], .table-responsive table, .table-wrap table'));
+    }
+
+    function lookupTableCell(text, lang) {
+        var norm = (text || '').replace(/\s+/g, ' ').trim();
+        if (!norm || norm === 'Ridham Bambhaniya' || norm === 'Riya Thakkar' || norm === 'Vaibhav Senjaliya') return null;
+        var hit = t(norm, lang);
+        if (hit) return hit;
+        if (/^(Admin:|Train #|\d+\s+yrs\s*•)/.test(norm)) {
+            return replacePatterns(norm, lang);
+        }
+        return null;
+    }
+
     function applyLaravelLocale() {
         var lang = window.__LARAVEL_LOCALE__ || 'en';
         if (lang === 'en' || !document.body) return;
@@ -408,11 +502,10 @@
             if (!p || !p.tagName) continue;
             if (['SCRIPT', 'STYLE', 'CODE', 'PRE', 'TEXTAREA'].indexOf(p.tagName) !== -1) continue;
             if (p.closest && p.closest('pre, code, .code-block, .php-code-box, .php-output-box, .lang-group')) continue;
-            if (p.closest && p.closest('tbody td') && !p.closest('button, a')) continue;
 
             var raw = node.nodeValue;
             if (!raw || !raw.trim()) continue;
-            var hit = lookup(raw, lang);
+            var hit = isLaravelRecordCell(p) ? lookupTableCell(raw, lang) : lookup(raw, lang);
             if (hit) {
                 var lead = raw.match(/^\s*/)[0];
                 var trail = raw.match(/\s*$/)[0];

@@ -4946,7 +4946,20 @@ html.colorblind-theme textarea:focus {
     outline: 2px solid #FFD400 !important;
 }
 
-/* Tables */
+/* Tables & Legacy HTML bgcolor attributes */
+html.colorblind-theme tr[bgcolor],
+html.colorblind-theme tr[bgcolor="orange"],
+html.colorblind-theme tr[bgcolor="#000080"],
+html.colorblind-theme tr[bgcolor="lightgreen"] {
+    background: #0B0F17 !important;
+    border-color: #FFD400 !important;
+}
+
+html.colorblind-theme tr[bgcolor] font,
+html.colorblind-theme font[color] {
+    color: #FFFFFF !important;
+}
+
 html.colorblind-theme table th {
     background: #000000 !important;
     color: #FFD400 !important;

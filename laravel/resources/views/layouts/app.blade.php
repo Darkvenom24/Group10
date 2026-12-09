@@ -71,6 +71,9 @@
             color: #FFFFFF !important;
         }
         html.colorblind-theme .card,
+        html.colorblind-theme table[style*="background"],
+        html.colorblind-theme td[style*="background"],
+        html.colorblind-theme div[style*="background: #EFF6FF"],
         html.colorblind-theme [style*="background: #FFFFFF"],
         html.colorblind-theme [style*="background: #F8FAFC"],
         html.colorblind-theme [style*="background: #F1F5F9"],
@@ -78,6 +81,16 @@
             background: #0B0F17 !important;
             color: #FFFFFF !important;
             border-color: #38BDF8 !important;
+        }
+        html.colorblind-theme tr[bgcolor="#000080"],
+        html.colorblind-theme tr[bgcolor] {
+            background: #000000 !important;
+            color: #FFD400 !important;
+        }
+        html.colorblind-theme h3,
+        html.colorblind-theme h4,
+        html.colorblind-theme td strong {
+            color: #FFD400 !important;
         }
         html.colorblind-theme th {
             background: #000000 !important;
@@ -1136,7 +1149,7 @@
         document.addEventListener('DOMContentLoaded', syncColorblindFromStorage);
     </script>
     <script>window.__LARAVEL_LOCALE__ = @json(app()->getLocale());</script>
-    <script src="{{ asset('js/portal-i18n.js') }}?v=3.0"></script>
+    <script src="{{ asset('js/portal-i18n.js') }}?v=3.1"></script>
     @yield('scripts')
 </body>
 </html>
