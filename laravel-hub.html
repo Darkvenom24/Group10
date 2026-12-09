@@ -4,73 +4,84 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Group 10 Hub — Multi-System Railway Portal in Laravel | GMCA</title>
-    <link rel="stylesheet" href="style.css?v=3.8">
+    <link rel="stylesheet" href="style.css?v=3.9">
     <script src="i18n.js?v=5.2"></script>
     <script src="php_engine.js"></script>
     <style>
         html.colorblind-theme {
-            --saffron: #E69F00;
-            --saffron-dark: #D55E00;
+            color-scheme: dark;
+            --saffron: #FFD400;
+            --saffron-dark: #E69F00;
             --green: #0072B2;
             --green-dark: #005AB5;
-            --navy: #0B2545;
-            --navy-dark: #06162B;
-            --light-ash: #EEF5FB;
-            --border-color: #93C5FD;
+            --navy: #38BDF8;
+            --navy-dark: #005AB5;
+            --light-ash: #0B0F17;
+            --border-color: #38BDF8;
         }
         html.colorblind-theme body {
-            background-color: #EEF5FB !important;
-            color: #0F172A !important;
+            background-color: #000000 !important;
+            color: #FFFFFF !important;
         }
         html.colorblind-theme .hub-top-nav {
-            background: linear-gradient(135deg, #005AB5, #0072B2) !important;
-            border-bottom: 4px solid #E69F00 !important;
+            background: #000000 !important;
+            border-bottom: 4px solid #FFD400 !important;
         }
         html.colorblind-theme .hub-hero {
-            background: linear-gradient(135deg, #0B2545, #06162B) !important;
-            border-left-color: #E69F00 !important;
+            background: #050810 !important;
+            border: 2px solid #38BDF8 !important;
+            border-left: 8px solid #FFD400 !important;
         }
         html.colorblind-theme .badge-saffron {
-            background: #FEF3C7 !important;
-            color: #7C2D12 !important;
-            border: 1px solid #E69F00 !important;
+            background: #FFD400 !important;
+            color: #000000 !important;
+            border: 1.5px solid #FFFFFF !important;
         }
-        html.colorblind-theme .badge-green {
-            background: #DBEAFE !important;
-            color: #004488 !important;
-            border: 1px solid #0072B2 !important;
+        html.colorblind-theme .badge-green,
+        html.colorblind-theme .badge-navy {
+            background: #005AB5 !important;
+            color: #FFFFFF !important;
+            border: 1.5px solid #38BDF8 !important;
         }
         html.colorblind-theme .badge-red {
-            background: #FCE7F3 !important;
-            color: #831843 !important;
-            border: 1px solid #AA3377 !important;
+            background: #9D174D !important;
+            color: #FFFFFF !important;
+            border: 1.5px solid #F472B6 !important;
         }
         html.colorblind-theme .btn-saffron {
-            background: #E69F00 !important;
-            color: #0F172A !important;
+            background: #FFD400 !important;
+            color: #000000 !important;
+            font-weight: 800 !important;
+        }
+        html.colorblind-theme .btn-navy {
+            background: #0072B2 !important;
+            color: #FFFFFF !important;
+            border: 1.5px solid #38BDF8 !important;
         }
         html.colorblind-theme button[style*="#15803D"],
         html.colorblind-theme a[style*="#15803D"] {
             background: #0072B2 !important;
             color: #FFFFFF !important;
+            border: 1.5px solid #38BDF8 !important;
         }
         html.colorblind-theme button[style*="#DC2626"],
         html.colorblind-theme #adminAuthGate button[style*="#DC2626"] {
             background: #9D174D !important;
             color: #FFFFFF !important;
+            border: 1.5px solid #F472B6 !important;
         }
         html.colorblind-theme #adminAuthGate .hub-card {
-            border-top-color: #9D174D !important;
+            border-top-color: #FFD400 !important;
         }
         html.colorblind-theme .metric-card[style*="#8B5CF6"] {
-            border-left-color: #AA3377 !important;
+            border-left-color: #FFD400 !important;
         }
         html.colorblind-theme #statTotalRevenue {
-            color: #831843 !important;
+            color: #FFD400 !important;
         }
         html.colorblind-theme .metric-card div[style*="#B45309"],
         html.colorblind-theme .metric-card div[style*="#6D28D9"] {
-            color: #0B2545 !important;
+            color: #38BDF8 !important;
         }
         :root {
             --saffron: #FF9933;

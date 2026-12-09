@@ -29,43 +29,108 @@
     </script>
     <style>
         html.colorblind-theme {
-            --navy: #0B2545;
-            --navy-dark: #06162B;
-            --navy-light: #005AB5;
-            --saffron: #E69F00;
-            --saffron-dark: #D55E00;
+            color-scheme: dark;
+            --navy: #38BDF8;
+            --navy-dark: #005AB5;
+            --navy-light: #0072B2;
+            --saffron: #FFD400;
+            --saffron-dark: #E69F00;
             --green: #0072B2;
             --green-dark: #005AB5;
-            --bg-light: #EEF5FB;
-            --border-color: #93C5FD;
+            --bg-light: #000000;
+            --text-main: #FFFFFF;
+            --text-muted: #CBD5E1;
+            --border-color: #38BDF8;
         }
         html.colorblind-theme body {
-            background-color: #EEF5FB;
-            color: #0F172A;
+            background-color: #000000 !important;
+            color: #FFFFFF !important;
         }
         html.colorblind-theme .flag-strip {
-            background: linear-gradient(90deg, #E69F00 33.3%, #FFFFFF 33.3%, #FFFFFF 66.6%, #0072B2 66.6%);
+            background: linear-gradient(90deg, #FFD400 33.3%, #000000 33.3%, #000000 66.6%, #38BDF8 66.6%) !important;
         }
         html.colorblind-theme .top-header,
         html.colorblind-theme .footer {
-            background: linear-gradient(135deg, #0B2545 0%, #005AB5 100%) !important;
+            background: #000000 !important;
+            border-color: #FFD400 !important;
+            color: #FFFFFF !important;
+        }
+        html.colorblind-theme .nav-bar,
+        html.colorblind-theme .dropdown-menu {
+            background: #0B0F17 !important;
+            border: 2px solid #38BDF8 !important;
+            color: #FFFFFF !important;
+        }
+        html.colorblind-theme .nav-link,
+        html.colorblind-theme .dropdown-item {
+            color: #FFFFFF !important;
+        }
+        html.colorblind-theme .nav-link:hover,
+        html.colorblind-theme .dropdown-item:hover {
+            background: #005AB5 !important;
+            color: #FFFFFF !important;
+        }
+        html.colorblind-theme .card,
+        html.colorblind-theme [style*="background: #FFFFFF"],
+        html.colorblind-theme [style*="background: #F8FAFC"],
+        html.colorblind-theme [style*="background: #F1F5F9"],
+        html.colorblind-theme [style*="background-color: #FFFFFF"] {
+            background: #0B0F17 !important;
+            color: #FFFFFF !important;
+            border-color: #38BDF8 !important;
+        }
+        html.colorblind-theme th {
+            background: #000000 !important;
+            color: #FFD400 !important;
+            border-bottom: 2px solid #FFD400 !important;
+        }
+        html.colorblind-theme td {
+            background: #0B0F17 !important;
+            color: #FFFFFF !important;
+            border-color: #334155 !important;
+        }
+        html.colorblind-theme input:not([type="checkbox"]):not([type="radio"]),
+        html.colorblind-theme select,
+        html.colorblind-theme textarea {
+            background: #000000 !important;
+            color: #FFFFFF !important;
+            border: 2px solid #38BDF8 !important;
         }
         html.colorblind-theme .badge-green,
-        html.colorblind-theme .alert-success {
-            background: #DBEAFE !important;
-            color: #004488 !important;
-            border-color: #0072B2 !important;
+        html.colorblind-theme .alert-success,
+        html.colorblind-theme .badge-navy {
+            background: #005AB5 !important;
+            color: #FFFFFF !important;
+            border-color: #38BDF8 !important;
         }
         html.colorblind-theme .badge-admin,
         html.colorblind-theme .alert-error {
-            background: #FCE7F3 !important;
-            color: #831843 !important;
-            border-color: #AA3377 !important;
+            background: #9D174D !important;
+            color: #FFFFFF !important;
+            border-color: #F472B6 !important;
         }
         html.colorblind-theme .btn-saffron,
-        html.colorblind-theme .lang-link.active {
-            background: #E69F00 !important;
-            color: #0F172A !important;
+        html.colorblind-theme .lang-link.active,
+        html.colorblind-theme .nav-link.active {
+            background: #FFD400 !important;
+            color: #000000 !important;
+            font-weight: 800 !important;
+        }
+        html.colorblind-theme #colorblindToggleBtn {
+            background: #FFD400 !important;
+            color: #000000 !important;
+            border: 2px solid #FFFFFF !important;
+            font-weight: 800 !important;
+        }
+        html.colorblind-theme p,
+        html.colorblind-theme [style*="color: #0F172A"],
+        html.colorblind-theme [style*="color: #1E293B"],
+        html.colorblind-theme [style*="color: #475569"],
+        html.colorblind-theme [style*="color: #64748B"] {
+            color: #F8FAFC !important;
+        }
+        html.colorblind-theme img {
+            filter: none !important;
         }
         .access-pill-btn {
             background: rgba(255, 255, 255, 0.14);
@@ -997,8 +1062,8 @@
                 lbl.textContent = isOn ? @json(__('portal.colorblind_on')) : @json(__('portal.colorblind_off'));
             }
             if (btn) {
-                btn.style.background = isOn ? '#FFFFFF' : 'rgba(255, 255, 255, 0.14)';
-                btn.style.color = isOn ? '#0F172A' : '#FFFFFF';
+                btn.style.background = isOn ? '#FFD400' : 'rgba(255, 255, 255, 0.14)';
+                btn.style.color = isOn ? '#000000' : '#FFFFFF';
             }
         }
 

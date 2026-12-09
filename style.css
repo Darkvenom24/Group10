@@ -18,81 +18,25 @@ html {
     -webkit-text-size-adjust: 100%;
 }
 
-/* Okabe-Ito High-Contrast Colorblind-Safe Theme (Deuteranopia / Protanopia / Tritanopia Safe) */
+/* High-Contrast Black + Okabe-Ito Colorblind-Safe Theme (Deuteranopia / Protanopia / Tritanopia / Low-Vision Safe) */
 html.colorblind-theme {
-    --saffron: #E69F00;
-    --saffron-dark: #D55E00;
+    color-scheme: dark;
+    --saffron: #FFD400;
+    --saffron-dark: #E69F00;
     --green: #0072B2;
     --green-dark: #005AB5;
-    --navy: #0B2545;
-    --navy-dark: #06162B;
-    --light-ash: #EEF5FB;
+    --navy: #38BDF8;
+    --navy-dark: #005AB5;
+    --light-ash: #0B0F17;
+    --text-dark: #FFFFFF;
+    --text-muted: #CBD5E1;
+    --border-color: #38BDF8;
 }
 
 html.colorblind-theme body {
-    background-color: #EEF5FB;
-    color: #0F172A;
-}
-
-html.colorblind-theme .portal-header,
-html.colorblind-theme .hub-top-nav {
-    background: linear-gradient(135deg, #005AB5, #0072B2) !important;
-    border-bottom: 4px solid #E69F00 !important;
-}
-
-html.colorblind-theme .portal-nav,
-html.colorblind-theme .portal-footer,
-html.colorblind-theme .hub-hero {
-    background: #0B2545 !important;
-    border-color: #E69F00 !important;
-}
-
-html.colorblind-theme .portal-nav .nav-item.active,
-html.colorblind-theme .g10-lang-btn.active {
-    background: #E69F00 !important;
-    color: #0F172A !important;
-    font-weight: 800;
-}
-
-html.colorblind-theme .spa-card,
-html.colorblind-theme .hub-card,
-html.colorblind-theme .metric-card,
-html.colorblind-theme .home-panel-card {
-    border-color: #0072B2 !important;
-    box-shadow: 0 4px 12px rgba(0, 90, 181, 0.12) !important;
-}
-
-html.colorblind-theme .btn-php-action,
-html.colorblind-theme .btn-hub,
-html.colorblind-theme .header-logout-btn {
-    outline: 1.5px solid rgba(15, 23, 42, 0.25);
-}
-
-html.colorblind-theme .status-pill {
-    border: 1.5px solid #0B2545 !important;
-}
-
-html.colorblind-theme .home-hero-banner {
-    background: linear-gradient(135deg, #0B2545, #005AB5) !important;
-    border-left: 6px solid #E69F00 !important;
-}
-
-html.colorblind-theme button[style*="#16A34A"],
-html.colorblind-theme a[style*="#16A34A"] {
-    background: #0072B2 !important;
+    background-color: #000000 !important;
+    background-image: none !important;
     color: #FFFFFF !important;
-}
-
-html.colorblind-theme button[style*="#DC2626"],
-html.colorblind-theme .header-logout-btn {
-    background: #9D174D !important;
-    color: #FFFFFF !important;
-}
-
-html.colorblind-theme button[style*="#D97706"],
-html.colorblind-theme button[style*="#B45309"] {
-    background: #E69F00 !important;
-    color: #0F172A !important;
 }
 
 .g10-lang-switcher {
@@ -4813,4 +4757,279 @@ button.pin-key-btn {
 @keyframes welcomeCardPop {
     0% { transform: scale(0.85); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
+}
+
+/* ==========================================================================
+   FULL HIGH-CONTRAST BLACK COLORBLIND-SAFE THEME OVERRIDES
+   (Applies across SPA views, Calculator, phpMyAdmin, PHP IDE, and Hub)
+   ========================================================================== */
+html.colorblind-theme,
+html.colorblind-theme body {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+}
+
+html.colorblind-theme .portal-header,
+html.colorblind-theme .hub-top-nav,
+html.colorblind-theme .flag-header {
+    background: #000000 !important;
+    border-bottom: 4px solid #FFD400 !important;
+    color: #FFFFFF !important;
+}
+
+html.colorblind-theme .portal-nav,
+html.colorblind-theme .navbar {
+    background: #0B0F17 !important;
+    border-top: 2px solid #38BDF8 !important;
+    border-bottom: 2px solid #38BDF8 !important;
+}
+
+html.colorblind-theme .portal-footer,
+html.colorblind-theme .flag-footer {
+    background: #000000 !important;
+    border-top: 4px solid #FFD400 !important;
+    color: #FFFFFF !important;
+}
+
+html.colorblind-theme .portal-footer a,
+html.colorblind-theme a {
+    color: #38BDF8 !important;
+}
+
+html.colorblind-theme .nav-item,
+html.colorblind-theme .nav-dropdown > a {
+    color: #FFFFFF !important;
+}
+
+html.colorblind-theme .nav-item:hover,
+html.colorblind-theme .nav-dropdown > a:hover {
+    background: #005AB5 !important;
+    color: #FFFFFF !important;
+}
+
+html.colorblind-theme .portal-nav .nav-item.active,
+html.colorblind-theme .g10-lang-btn.active,
+html.colorblind-theme .page-btn.active,
+html.colorblind-theme .division-btn.active {
+    background: #FFD400 !important;
+    color: #000000 !important;
+    font-weight: 800 !important;
+    border-color: #FFD400 !important;
+}
+
+html.colorblind-theme .nav-dropdown-content,
+html.colorblind-theme .php-mega-menu {
+    background: #0B0F17 !important;
+    border: 2px solid #FFD400 !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85) !important;
+}
+
+html.colorblind-theme .nav-dropdown-content a,
+html.colorblind-theme .php-mega-item {
+    background: #0B0F17 !important;
+    color: #FFFFFF !important;
+    border-color: #1E293B !important;
+}
+
+html.colorblind-theme .nav-dropdown-content a:hover,
+html.colorblind-theme .php-mega-item:hover {
+    background: #005AB5 !important;
+    color: #FFFFFF !important;
+}
+
+html.colorblind-theme .php-mega-col-title {
+    color: #FFD400 !important;
+    border-bottom-color: #38BDF8 !important;
+}
+
+html.colorblind-theme .php-mega-footer {
+    background: #000000 !important;
+    border-top: 1px solid #38BDF8 !important;
+}
+
+html.colorblind-theme .home-hero-banner,
+html.colorblind-theme .hub-hero {
+    background: #050810 !important;
+    border: 2px solid #38BDF8 !important;
+    border-left: 8px solid #FFD400 !important;
+    color: #FFFFFF !important;
+}
+
+html.colorblind-theme .spa-card,
+html.colorblind-theme .hub-card,
+html.colorblind-theme .metric-card,
+html.colorblind-theme .home-panel-card,
+html.colorblind-theme .modal-box,
+html.colorblind-theme .modal-content,
+html.colorblind-theme .auth-card,
+html.colorblind-theme .first-time-welcome-card,
+html.colorblind-theme .container,
+html.colorblind-theme .calculator-card,
+html.colorblind-theme .pma-master-container,
+html.colorblind-theme .pma-main-pane,
+html.colorblind-theme .pma-sidebar,
+html.colorblind-theme .ide-container {
+    background: #0B0F17 !important;
+    color: #FFFFFF !important;
+    border: 2px solid #38BDF8 !important;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25) !important;
+}
+
+html.colorblind-theme .spa-header-bar h1,
+html.colorblind-theme .spa-header-bar h2,
+html.colorblind-theme .spa-card h2,
+html.colorblind-theme .spa-card h3,
+html.colorblind-theme .hub-card h2,
+html.colorblind-theme .hub-card h3,
+html.colorblind-theme .home-panel-header,
+html.colorblind-theme label,
+html.colorblind-theme th {
+    color: #FFD400 !important;
+}
+
+/* Override light inline panels/backgrounds in SPA views */
+html.colorblind-theme [style*="background: #FFFFFF"],
+html.colorblind-theme [style*="background: #ffffff"],
+html.colorblind-theme [style*="background:#FFFFFF"],
+html.colorblind-theme [style*="background: #F8FAFC"],
+html.colorblind-theme [style*="background: #f8fafc"],
+html.colorblind-theme [style*="background: #F1F5F9"],
+html.colorblind-theme [style*="background: #EFF6FF"],
+html.colorblind-theme [style*="background: #EEF2FF"],
+html.colorblind-theme [style*="background: #F0FDF4"],
+html.colorblind-theme [style*="background: #ECFDF5"],
+html.colorblind-theme [style*="background: #FEF3C7"],
+html.colorblind-theme [style*="background: #FEF2F2"],
+html.colorblind-theme [style*="background-color: #FFFFFF"],
+html.colorblind-theme [style*="background-color: #f"],
+html.colorblind-theme .req-box,
+html.colorblind-theme .user-card,
+html.colorblind-theme .division-btn,
+html.colorblind-theme .page-btn,
+html.colorblind-theme .table-wrap {
+    background: #111827 !important;
+    background-color: #111827 !important;
+    color: #FFFFFF !important;
+    border-color: #38BDF8 !important;
+}
+
+/* Override dark inline text colors so nothing turns dark-on-black */
+html.colorblind-theme p,
+html.colorblind-theme li,
+html.colorblind-theme td,
+html.colorblind-theme [style*="color: #0F172A"],
+html.colorblind-theme [style*="color: #1E293B"],
+html.colorblind-theme [style*="color: #1e293b"],
+html.colorblind-theme [style*="color: #334155"],
+html.colorblind-theme [style*="color: #475569"],
+html.colorblind-theme [style*="color: #64748B"],
+html.colorblind-theme [style*="color: #1E3A8A"],
+html.colorblind-theme [style*="color: #000080"],
+html.colorblind-theme [style*="color: var(--navy)"] {
+    color: #F8FAFC !important;
+}
+
+/* Form controls */
+html.colorblind-theme input:not([type="checkbox"]):not([type="radio"]),
+html.colorblind-theme select,
+html.colorblind-theme textarea,
+html.colorblind-theme .pma-input-filter {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    border: 2px solid #38BDF8 !important;
+}
+
+html.colorblind-theme input:focus,
+html.colorblind-theme select:focus,
+html.colorblind-theme textarea:focus {
+    border-color: #FFD400 !important;
+    outline: 2px solid #FFD400 !important;
+}
+
+/* Tables */
+html.colorblind-theme table th {
+    background: #000000 !important;
+    color: #FFD400 !important;
+    border-bottom: 2px solid #FFD400 !important;
+}
+
+html.colorblind-theme table td {
+    background: #0B0F17 !important;
+    color: #FFFFFF !important;
+    border-color: #334155 !important;
+}
+
+html.colorblind-theme table tbody tr:hover td {
+    background: #172554 !important;
+}
+
+/* Semantic Okabe-Ito High-Contrast Action Buttons & Status Pills */
+html.colorblind-theme button[style*="#16A34A"],
+html.colorblind-theme a[style*="#16A34A"],
+html.colorblind-theme button[style*="#15803D"],
+html.colorblind-theme a[style*="#15803D"],
+html.colorblind-theme .btn-php-action {
+    background: #0072B2 !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #38BDF8 !important;
+}
+
+html.colorblind-theme button[style*="#DC2626"],
+html.colorblind-theme button[style*="#EF4444"],
+html.colorblind-theme .header-logout-btn,
+html.colorblind-theme .badge-red {
+    background: #9D174D !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #F472B6 !important;
+}
+
+html.colorblind-theme button[style*="#D97706"],
+html.colorblind-theme button[style*="#B45309"],
+html.colorblind-theme .btn-saffron,
+html.colorblind-theme .g10-theme-btn.is-active,
+html.colorblind-theme [data-g10-theme-toggle].is-active,
+html.colorblind-theme .badge-saffron {
+    background: #FFD400 !important;
+    color: #000000 !important;
+    border: 2px solid #FFFFFF !important;
+    font-weight: 800 !important;
+}
+
+html.colorblind-theme .g10-theme-btn.is-active span,
+html.colorblind-theme [data-g10-theme-toggle].is-active span,
+html.colorblind-theme .portal-nav .nav-item.active span,
+html.colorblind-theme button[style*="#D97706"] span,
+html.colorblind-theme button[style*="#B45309"] span,
+html.colorblind-theme .btn-saffron span {
+    color: #000000 !important;
+}
+
+html.colorblind-theme .status-pill,
+html.colorblind-theme .php-badge,
+html.colorblind-theme .hub-badge,
+html.colorblind-theme .badge-green,
+html.colorblind-theme .badge-navy {
+    background: #005AB5 !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #38BDF8 !important;
+}
+
+/* Preserve real photography untouched */
+html.colorblind-theme img {
+    filter: none !important;
+}
+
+/* Calculator buttons in high contrast black */
+html.colorblind-theme .calculator-card button {
+    border: 1.5px solid #64748B !important;
+}
+html.colorblind-theme .calculator-card button[style*="var(--saffron)"] {
+    background: #FFD400 !important;
+    color: #000000 !important;
+    border-color: #FFFFFF !important;
+}
+html.colorblind-theme .calculator-card button[style*="var(--green)"] {
+    background: #0072B2 !important;
+    color: #FFFFFF !important;
+    border-color: #38BDF8 !important;
 }
