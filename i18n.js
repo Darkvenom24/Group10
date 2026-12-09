@@ -449,11 +449,95 @@
     var lastAppliedPlaceholderMap = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
     var origTitleText = document.title;
     var isApplying = false;
+    var prefsChannel = null;
+    try {
+        if (typeof BroadcastChannel !== 'undefined') {
+            prefsChannel = new BroadcastChannel('g10_prefs_sync');
+        }
+    } catch (e) {}
+
+    function readCookie(name) {
+        try {
+            var prefix = name + '=';
+            var parts = document.cookie ? document.cookie.split(';') : [];
+            for (var i = 0; i < parts.length; i++) {
+                var c = parts[i].trim();
+                if (c.indexOf(prefix) === 0) {
+                    return decodeURIComponent(c.substring(prefix.length));
+                }
+            }
+        } catch (e) {}
+        return null;
+    }
+
+    function writeSessionCookie(name, value) {
+        try {
+            if (value === null || value === undefined || value === '') {
+                document.cookie = name + '=; path=/; Max-Age=0; SameSite=Lax';
+            } else {
+                document.cookie = name + '=' + encodeURIComponent(value) + '; path=/; SameSite=Lax';
+            }
+        } catch (e) {}
+    }
+
+    function broadcastPrefs() {
+        if (!prefsChannel) return;
+        try {
+            prefsChannel.postMessage({
+                type: 'g10_prefs',
+                lang: getLang(),
+                cb: isColorblind() ? '1' : '0'
+            });
+        } catch (e) {}
+    }
+
+    // Read explicit URL handoff params once (e.g. from openAdminPanel), store in session, and clean URL
+    (function syncFromUrlParams() {
+        try {
+            if (typeof URLSearchParams === 'undefined' || !window.location.search) return;
+            var sp = new URLSearchParams(window.location.search);
+            var changed = false;
+            var cbParam = sp.get('cb');
+            if (cbParam === '1' || cbParam === '0') {
+                if (cbParam === '1') {
+                    sessionStorage.setItem(THEME_KEY, '1');
+                } else {
+                    sessionStorage.removeItem(THEME_KEY);
+                }
+                writeSessionCookie(THEME_KEY, cbParam);
+                sp.delete('cb');
+                changed = true;
+            }
+            var langParam = sp.get('lang');
+            if (langParam === 'en' || langParam === 'hi' || langParam === 'gu') {
+                sessionStorage.setItem(LANG_KEY, langParam);
+                writeSessionCookie(LANG_KEY, langParam);
+                sp.delete('lang');
+                changed = true;
+            }
+            if (changed && window.history && window.history.replaceState) {
+                var qs = sp.toString();
+                var cleanUrl = window.location.pathname + (qs ? '?' + qs : '') + (window.location.hash || '');
+                window.history.replaceState(null, '', cleanUrl);
+            }
+        } catch (e) {}
+    })();
 
     function getLang() {
         try {
+            var ck = readCookie(LANG_KEY);
+            if (ck === 'hi' || ck === 'gu' || ck === 'en') {
+                if (sessionStorage.getItem(LANG_KEY) !== ck) {
+                    sessionStorage.setItem(LANG_KEY, ck);
+                }
+                return ck;
+            }
             var v = sessionStorage.getItem(LANG_KEY);
-            return (v === 'hi' || v === 'gu' || v === 'en') ? v : 'en';
+            if (v === 'hi' || v === 'gu' || v === 'en') {
+                writeSessionCookie(LANG_KEY, v);
+                return v;
+            }
+            return 'en';
         } catch (e) {
             return 'en';
         }
@@ -464,14 +548,33 @@
         try {
             sessionStorage.setItem(LANG_KEY, lang);
         } catch (e) {}
+        writeSessionCookie(LANG_KEY, lang);
         document.documentElement.lang = lang;
         applyAll();
         syncControls();
+        broadcastPrefs();
     }
 
     function isColorblind() {
         try {
-            return sessionStorage.getItem(THEME_KEY) === '1';
+            var ck = readCookie(THEME_KEY);
+            if (ck === '1') {
+                if (sessionStorage.getItem(THEME_KEY) !== '1') {
+                    sessionStorage.setItem(THEME_KEY, '1');
+                }
+                return true;
+            }
+            if (ck === '0') {
+                if (sessionStorage.getItem(THEME_KEY) !== null) {
+                    sessionStorage.removeItem(THEME_KEY);
+                }
+                return false;
+            }
+            var ss = sessionStorage.getItem(THEME_KEY) === '1';
+            if (ss) {
+                writeSessionCookie(THEME_KEY, '1');
+            }
+            return ss;
         } catch (e) {
             return false;
         }
@@ -490,8 +593,10 @@
                 sessionStorage.removeItem(THEME_KEY);
             }
         } catch (e) {}
+        writeSessionCookie(THEME_KEY, next ? '1' : '0');
         applyColorblindClass();
         syncControls();
+        broadcastPrefs();
         return next;
     }
 
@@ -720,6 +825,40 @@
     }
 
     applyColorblindClass();
+
+    function syncFromExternalSession() {
+        document.documentElement.lang = getLang();
+        applyColorblindClass();
+        if (document.body) {
+            applyAll();
+        }
+    }
+
+    if (prefsChannel) {
+        prefsChannel.onmessage = function (ev) {
+            var data = ev && ev.data;
+            if (!data || data.type !== 'g10_prefs') return;
+            try {
+                if (data.cb === '1') {
+                    sessionStorage.setItem(THEME_KEY, '1');
+                } else if (data.cb === '0') {
+                    sessionStorage.removeItem(THEME_KEY);
+                }
+                if (data.lang === 'en' || data.lang === 'hi' || data.lang === 'gu') {
+                    sessionStorage.setItem(LANG_KEY, data.lang);
+                }
+            } catch (e) {}
+            if (data.cb === '1' || data.cb === '0') writeSessionCookie(THEME_KEY, data.cb);
+            if (data.lang === 'en' || data.lang === 'hi' || data.lang === 'gu') writeSessionCookie(LANG_KEY, data.lang);
+            syncFromExternalSession();
+        };
+    }
+
+    window.addEventListener('focus', syncFromExternalSession);
+    window.addEventListener('pageshow', syncFromExternalSession);
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) syncFromExternalSession();
+    });
 
     document.addEventListener('DOMContentLoaded', function () {
         document.documentElement.lang = getLang();

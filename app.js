@@ -149,13 +149,21 @@
             $rootScope.adminModal.error = '';
         };
 
+        function buildAdminHubUrl() {
+            var g10 = $window.G10Accessibility;
+            var cb = (g10 && g10.isColorblind()) ? '1' : '0';
+            var lang = (g10 && g10.getLang()) ? g10.getLang() : 'en';
+            return 'laravel-hub.html?cb=' + encodeURIComponent(cb) + '&lang=' + encodeURIComponent(lang);
+        }
+
         $rootScope.openAdminPanel = function ($event) {
             if ($event) $event.preventDefault();
             var cur = AuthService.getCurrentUser();
             if (cur && cur.isAdmin) {
-                var win = $window.open('laravel-hub.html', '_blank');
+                var targetUrl = buildAdminHubUrl();
+                var win = $window.open(targetUrl, '_blank');
                 if (!win) {
-                    $window.location.href = 'laravel-hub.html';
+                    $window.location.href = targetUrl;
                 }
                 return;
             }
@@ -177,9 +185,10 @@
                     var shouldOpenHub = $rootScope.adminModal.openHubOnSuccess;
                     $rootScope.adminModal.open = false;
                     if (shouldOpenHub) {
-                        var win = $window.open('laravel-hub.html', '_blank');
+                        var targetUrl = buildAdminHubUrl();
+                        var win = $window.open(targetUrl, '_blank');
                         if (!win) {
-                            $window.location.href = 'laravel-hub.html';
+                            $window.location.href = targetUrl;
                         }
                     }
                 } else {

@@ -7,8 +7,21 @@
     <title>@yield('title', __('portal.app_title'))</title>
     <script>
         (function () {
+            function readCk(name) {
+                try {
+                    var p = name + '=';
+                    var arr = document.cookie ? document.cookie.split(';') : [];
+                    for (var i = 0; i < arr.length; i++) {
+                        var c = arr[i].trim();
+                        if (c.indexOf(p) === 0) return decodeURIComponent(c.substring(p.length));
+                    }
+                } catch (e) {}
+                return null;
+            }
             try {
-                if (sessionStorage.getItem('g10_colorblind_mode') === '1') {
+                var ck = readCk('g10_colorblind_mode');
+                var on = (ck === '1') || (ck !== '0' && sessionStorage.getItem('g10_colorblind_mode') === '1');
+                if (on) {
                     document.documentElement.classList.add('colorblind-theme');
                 }
             } catch (e) {}
@@ -989,6 +1002,38 @@
             }
         }
 
+        var _cbChannel = null;
+        try {
+            if (typeof BroadcastChannel !== 'undefined') _cbChannel = new BroadcastChannel('g10_prefs_sync');
+        } catch (e) {}
+
+        function readCbCookie(name) {
+            try {
+                var p = name + '=';
+                var arr = document.cookie ? document.cookie.split(';') : [];
+                for (var i = 0; i < arr.length; i++) {
+                    var c = arr[i].trim();
+                    if (c.indexOf(p) === 0) return decodeURIComponent(c.substring(p.length));
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function writeCbCookie(name, val) {
+            try {
+                document.cookie = name + '=' + encodeURIComponent(val) + '; path=/; SameSite=Lax';
+            } catch (e) {}
+        }
+
+        function syncColorblindFromStorage() {
+            try {
+                var ck = readCbCookie('g10_colorblind_mode');
+                var isOn = (ck === '1') || (ck !== '0' && sessionStorage.getItem('g10_colorblind_mode') === '1');
+                document.documentElement.classList.toggle('colorblind-theme', isOn);
+            } catch (e) {}
+            syncColorblindBtnUI();
+        }
+
         function toggleColorblindTheme() {
             var html = document.documentElement;
             var nextOn = !html.classList.contains('colorblind-theme');
@@ -1000,10 +1045,30 @@
                     sessionStorage.removeItem('g10_colorblind_mode');
                 }
             } catch (e) {}
+            writeCbCookie('g10_colorblind_mode', nextOn ? '1' : '0');
+            if (_cbChannel) {
+                try { _cbChannel.postMessage({ type: 'g10_prefs', cb: nextOn ? '1' : '0' }); } catch (e) {}
+            }
             syncColorblindBtnUI();
         }
 
-        document.addEventListener('DOMContentLoaded', syncColorblindBtnUI);
+        if (_cbChannel) {
+            _cbChannel.onmessage = function (ev) {
+                var d = ev && ev.data;
+                if (!d || d.type !== 'g10_prefs') return;
+                if (d.cb === '1' || d.cb === '0') {
+                    try {
+                        if (d.cb === '1') sessionStorage.setItem('g10_colorblind_mode', '1');
+                        else sessionStorage.removeItem('g10_colorblind_mode');
+                    } catch (e) {}
+                    writeCbCookie('g10_colorblind_mode', d.cb);
+                    syncColorblindFromStorage();
+                }
+            };
+        }
+        window.addEventListener('focus', syncColorblindFromStorage);
+        window.addEventListener('pageshow', syncColorblindFromStorage);
+        document.addEventListener('DOMContentLoaded', syncColorblindFromStorage);
     </script>
     <script>window.__LARAVEL_LOCALE__ = @json(app()->getLocale());</script>
     <script src="{{ asset('js/portal-i18n.js') }}?v=3.0"></script>
